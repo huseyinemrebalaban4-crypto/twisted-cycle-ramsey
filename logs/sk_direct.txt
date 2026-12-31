@@ -1,0 +1,6 @@
+direct S 9 C1 n 17 T_k clauses 17314 UNSAT 0.3s
+direct S 9 C2 n 17 T_k clauses 22000 SAT 0.1s
+direct S 10 C1 n 19 T_k clauses 57266 UNSAT 0.5s
+direct S 10 C2 n 19 T_k clauses 77858 UNSAT 3.6s
+direct S 11 C1 n 21 T_k clauses 189982 UNSAT 1.2s
+direct S 11 C2 n 21 T_k clauses 276354 UNSAT 6.9s

@@ -1,0 +1,3 @@
+T_5: n=11 SAT, n=12 UNSAT (0.1s)
+T_6: n=14 SAT, n=15 UNSAT (1.1s)
+T_7: n=18 SAT, n=19 UNSAT (13.8s)

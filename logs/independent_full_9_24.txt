@@ -1,0 +1,1 @@
+k=9, n=24: SAT (good colouring exists) (1s)

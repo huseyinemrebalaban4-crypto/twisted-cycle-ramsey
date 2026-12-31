@@ -1,0 +1,14 @@
+S 7 case 1 n 13 SAT 0.0s
+S 8 case 1 n 15 SAT 0.0s
+S 9 case 1 n 17 UNSAT 0.1s
+S 23 case 1 n 45 UNSAT 0.9s
+S 24 case 1 n 47 UNSAT 1.2s
+S 25 case 1 n 49 UNSAT 0.6s
+S 26 case 1 n 51 UNSAT 1.5s
+S 7 case 2 n 13 SAT 0.0s
+S 8 case 2 n 15 SAT 0.0s
+S 9 case 2 n 17 SAT 0.0s
+S 23 case 2 n 45 UNSAT 1.5s
+S 24 case 2 n 47 UNSAT 1.4s
+S 25 case 2 n 49 UNSAT 1.9s
+S 26 case 2 n 51 UNSAT 2.0s

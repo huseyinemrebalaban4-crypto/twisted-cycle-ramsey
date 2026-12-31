@@ -1,0 +1,87 @@
+\begin{thebibliography}{10}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Balko(2026)]{Balko}
+M.~Balko.
+\newblock A survey on ordered {R}amsey numbers.
+\newblock In G.~O.~H. Katona, B.~Patk{\'o}s, and C.~Tompkins, editors,
+  \emph{Sum(m)it280: Surveys in Extremal Combinatorics and Combinatorial
+  Geometry}, volume~32 of \emph{Bolyai Society Mathematical Studies}, pages
+  71--96. Springer, Cham, 2026.
+\newblock \doi{10.1007/978-3-032-18810-6_4}.
+\newblock Section numbers refer to
+  \href{https://arxiv.org/abs/2502.02155}{arXiv:2502.02155}.
+
+\bibitem[Balko and Poljak(2024)]{BP}
+M.~Balko and M.~Poljak.
+\newblock On ordered {R}amsey numbers of matchings versus triangles.
+\newblock \emph{Electron. J. Combin.}, 31\penalty0 (2):\penalty0 P2.23, 2024.
+\newblock \doi{10.37236/12107}.
+
+\bibitem[Balko et~al.(2020)Balko, Cibulka, Kr{\'a}l, and Kyn{\v{c}}l]{BCKK}
+M.~Balko, J.~Cibulka, K.~Kr{\'a}l, and J.~Kyn{\v{c}}l.
+\newblock Ramsey numbers of ordered graphs.
+\newblock \emph{Electron. J. Combin.}, 27\penalty0 (1):\penalty0 P1.16, 2020.
+\newblock \doi{10.37236/7816}.
+
+\bibitem[Ba{\v{s}}i{\'c} et~al.(2026)Ba{\v{s}}i{\'c}, Damnjanovi{\'c},
+  Stevanovi{\'c}, and Sto{\v{s}}i{\'c}]{Basic}
+N.~Ba{\v{s}}i{\'c}, I.~Damnjanovi{\'c}, D.~Stevanovi{\'c}, and
+  I.~Sto{\v{s}}i{\'c}.
+\newblock Some results on small ordered and cyclic {R}amsey numbers, 2026.
+\newblock \href{https://arxiv.org/abs/2604.16188}{arXiv:2604.16188}.
+
+\bibitem[Biere et~al.(2024)Biere, Faller, Fazekas, Fleury, Froleyks, and
+  Pollitt]{kissat}
+A.~Biere, T.~Faller, K.~Fazekas, M.~Fleury, N.~Froleyks, and F.~Pollitt.
+\newblock {CaDiCaL}, {Gimsatul}, {IsaSAT} and {Kissat} entering the {SAT}
+  {C}ompetition 2024.
+\newblock In M.~Heule, M.~Iser, M.~J{\"a}rvisalo, and M.~Suda, editors,
+  \emph{Proc. SAT Competition 2024: Solver, Benchmark and Proof Checker
+  Descriptions}, volume B-2024-1 of \emph{Department of Computer Science Report
+  Series B}, pages 8--10. University of Helsinki, 2024.
+
+\bibitem[Brosch et~al.(2025)Brosch, Lidick{\'y}, Miyasaki, and Puges]{Brosch}
+D.~Brosch, B.~Lidick{\'y}, S.~Miyasaki, and D.~Puges.
+\newblock Lower and upper bounds for small canonical and ordered {R}amsey
+  numbers, 2025.
+\newblock \href{https://arxiv.org/abs/2511.04364}{arXiv:2511.04364}.
+
+\bibitem[Conlon et~al.(2017)Conlon, Fox, Lee, and Sudakov]{CFLS}
+D.~Conlon, J.~Fox, C.~Lee, and B.~Sudakov.
+\newblock Ordered {R}amsey numbers.
+\newblock \emph{J. Combin. Theory Ser. B}, 122:\penalty0 353--383, 2017.
+\newblock \doi{10.1016/j.jctb.2016.06.007}.
+
+\bibitem[Overman et~al.(2024)Overman, Alm, Coffey, and Langhoff]{Overman}
+W.~Overman, J.~F. Alm, K.~Coffey, and C.~Langhoff.
+\newblock Some ordered {R}amsey numbers of graphs on four vertices.
+\newblock \emph{Australas. J. Combin.}, 88\penalty0 (3):\penalty0 266--281,
+  2024.
+
+\bibitem[Pollitt et~al.(2026)Pollitt, Fleury, Fazekas, Froleyks, Schidler,
+  Schreiber, and Biere]{cadical}
+F.~Pollitt, M.~Fleury, K.~Fazekas, N.~Froleyks, A.~Schidler, D.~Schreiber, and
+  A.~Biere.
+\newblock {CaDiCaL} 3.0.
+\newblock In A.~Ignatiev and S.~Szeider, editors, \emph{29th International
+  Conference on Theory and Applications of Satisfiability Testing (SAT 2026)},
+  volume 377 of \emph{Leibniz International Proceedings in Informatics
+  (LIPIcs)}, pages 40:1--40:14. Schloss Dagstuhl -- Leibniz-Zentrum f{\"u}r
+  Informatik, 2026.
+\newblock \doi{10.4230/LIPIcs.SAT.2026.40}.
+
+\bibitem[Wetzler et~al.(2014)Wetzler, Heule, and Hunt]{drat}
+N.~Wetzler, M.~J.~H. Heule, and W.~A. Hunt, Jr.
+\newblock {DRAT}-trim: efficient checking and trimming using expressive clausal
+  proofs.
+\newblock In C.~Sinz and U.~Egly, editors, \emph{Theory and Applications of
+  Satisfiability Testing -- SAT 2014}, volume 8561 of \emph{Lecture Notes in
+  Computer Science}, pages 422--429. Springer, 2014.
+\newblock \doi{10.1007/978-3-319-09284-3_31}.
+
+\end{thebibliography}

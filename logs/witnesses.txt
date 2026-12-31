@@ -1,0 +1,9 @@
+ext_k5_n11.txt: k=5 n=11 colourings 88 distinct 88 bad 0
+ext_k6_n14.txt: k=6 n=14 colourings 2019 distinct 2019 bad 0
+T10_n27.txt: k=10 n=27 colourings 1 distinct 1 bad 0
+T7_n18.txt: k=7 n=18 colourings 1 distinct 1 bad 0
+T8_n21.txt: k=8 n=21 colourings 1 distinct 1 bad 0
+T9_n24.txt: k=9 n=24 colourings 1 distinct 1 bad 0
+ext_k7_n18.txt: k=7 n=18 colourings 105 distinct 105 bad 0
+ext_k8_n21.txt: k=8 n=21 colourings 1380 distinct 1380 bad 0
+total 3596 bad 0

@@ -1,0 +1,2 @@
+ext_k9_n24.txt: k=9 n=24 colourings 14555 distinct 14555 bad 0
+total 14555 bad 0

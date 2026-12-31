@@ -1,0 +1,7 @@
+l 6 claim1 True claim2 True | SAT a, case1 [1, 2, 5, 6] case2 [1, 2, 3, 5, 6, 7]
+l 7 claim1 True claim2 True | SAT a, case1 [1, 2, 6, 7] case2 [1, 2, 3, 6, 7, 8]
+l 8 claim1 True claim2 True | SAT a, case1 [1, 2, 7, 8] case2 [1, 2, 3, 7, 8, 9]
+l 9 claim1 True claim2 True | SAT a, case1 [1, 2, 8, 9] case2 [1, 2, 3, 8, 9, 10]
+l 10 claim1 True claim2 True | SAT a, case1 [1, 2, 9, 10] case2 [1, 2, 3, 9, 10, 11]
+l 11 claim1 True claim2 True | SAT a, case1 [1, 2, 10, 11] case2 [1, 2, 3, 10, 11, 12]
+l 12 claim1 True claim2 True | SAT a, case1 [1, 2, 11, 12] case2 [1, 2, 3, 11, 12, 13]

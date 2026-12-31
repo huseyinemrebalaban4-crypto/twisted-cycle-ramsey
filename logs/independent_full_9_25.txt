@@ -1,0 +1,1 @@
+k=9, n=25: UNSAT (no good colouring) (1104s)

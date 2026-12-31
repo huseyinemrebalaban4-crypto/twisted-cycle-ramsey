@@ -1,0 +1,1 @@
+k10n28_sym kissat no proof: s UNSATISFIABLE 5941s

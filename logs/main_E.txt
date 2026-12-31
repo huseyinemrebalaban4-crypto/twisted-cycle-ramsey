@@ -1,0 +1,5 @@
+k 5 n 12 (3l+3) UNSAT 0.1s
+k 6 n 15 (3l+3) UNSAT 1.1s
+k 7 n 18 (3l+3) SAT 0.2s
+k 7 n 19 (3l+4) UNSAT 8.2s
+k 8 n 21 (3l+3) SAT 0.4s

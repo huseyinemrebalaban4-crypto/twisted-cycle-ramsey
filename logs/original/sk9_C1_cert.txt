@@ -1,0 +1,1 @@
+k 9 case C1 n 17 s UNSATISFIABLE .1188s drat-trim: s VERIFIED sha256(cnf) 7c2d6b994df45a56 sha256(drat) 0c49c2b9d4a439f8 bytes 576481

@@ -1,0 +1,14 @@
+T 4 n=7 rotations 2 SAT
+T 4 n=8 rotations 2 UNSAT
+T 5 n=8 rotations 5 SAT
+T 5 n=9 rotations 5 UNSAT
+T 6 n=11 rotations 6 SAT
+T 6 n=12 rotations 6 UNSAT
+T 7 n=14 rotations 7 SAT
+T 7 n=15 rotations 7 UNSAT
+mono 5 n=11 rotations 1 SAT
+mono 5 n=12 rotations 1 UNSAT
+mono 6 n=14 rotations 1 SAT
+mono 6 n=15 rotations 1 UNSAT
+T 8 n=17 rotations 8 SAT
+T 8 n=18 rotations 8 UNSAT

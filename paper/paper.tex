@@ -1,0 +1,497 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=2.7cm]{geometry}
+\usepackage{mathtools,amssymb,amsthm}
+\usepackage{enumitem,booktabs,tikz,xcolor}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\crefname{lemma}{Lemma}{Lemmas}\crefname{proposition}{Proposition}{Propositions}
+
+\newcommand{\rl}{r_<}
+\newcommand{\Low}{\mathrm{Low}}
+\newcommand{\Left}{\mathrm{Left}}
+\newcommand{\Mid}{\mathrm{Mid}}
+\newcommand{\Right}{\mathrm{Right}}
+\newcommand{\Nb}{N_{\mathrm b}}
+\newcommand{\E}{\textup{(E)}}
+\newcommand{\todo}[1]{\textcolor{red!75!black}{[#1]}}
+\newlist{caselist}{enumerate}{3}
+\setlist[caselist]{label=\textbf{\Alph*.},leftmargin=*,itemsep=3pt}
+
+\title{The ordered Ramsey number\\ of a twisted cycle versus a triangle}
+\author{\todo{Author name}\\ \small\todo{affiliation, e-mail}\\ \small ORCID: \todo{0000-0000-0000-0000}}
+\date{Draft, December 30, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For $k\ge 4$ let $T_k$ be the ordered cycle on $1<2<\dots<k$ with edges $\{i,i+1\}$ for $2\le i\le k-2$, together with
+$\{1,k-1\}$, $\{1,k\}$ and $\{2,k\}$. It is obtained from the monotone cycle by changing two edges.
+We prove that the ordered Ramsey number of $T_k$ versus the triangle is $\rl(T_k,K_3)=3k-2$ for every $k\ge 7$, which is one more than the value $3k-3$ for the monotone cycle.
+The lower bound is an explicit colouring. The upper bound is proved without a computer for $k\ge 23$. For $10\le k\le 22$ one local statement in the proof, and for
+$k\in\{7,8,9\}$ the whole upper bound, is verified by a SAT solver with checked proofs of unsatisfiability.
+\end{abstract}
+
+\section{Introduction}
+
+An \emph{ordered graph} is a graph with a linear order on its vertices. An ordered graph $G$ on $[N]=\{1,\dots,N\}$ contains an ordered graph $F$ on $[k]$ if there are vertices
+$a_1<\dots<a_k$ of $G$ such that $a_ia_j$ is an edge of $G$ for every edge $ij$ of $F$. For ordered graphs $F$ and $H$, the \emph{ordered Ramsey number} $\rl(F,H)$ is the smallest $N$ such that every
+colouring of the edges of the complete graph on $[N]$ with red and blue contains a red copy of $F$ or a blue copy of $H$.
+The systematic study of these numbers began with Balko, Cibulka, Kr\'al and Kyn\v{c}l~\cite{BCKK} and Conlon, Fox, Lee and Sudakov~\cite{CFLS}; see Balko's survey~\cite{Balko}.
+
+Exact formulas are rare. For the \emph{monotone cycle} $M_k$, with edges $\{i,i+1\}$ for $1\le i\le k-1$ and $\{1,k\}$, Balko et al.~\cite{BCKK} proved
+$\rl(M_r,M_s)=2rs-3r-3s+6$; since $M_3=K_3$, this gives $\rl(M_k,K_3)=3k-3$. They also determined the diagonal numbers of the three orderings of the $4$-cycle. Balko's survey states that no precise formula is known for the ordered Ramsey numbers of any other ordering of the $n$-cycle \cite[Section~2.5.3]{Balko}.
+More recently, Ba\v{s}i\'c, Damnjanovi\'c, Stevanovi\'c and Sto\v{s}i\'c~\cite[Corollary~4.3]{Basic} showed that $\rl(C,P)=(k-1)(b-1)+1$ for \emph{every} ordering $C$ of the $k$-cycle, where $P$ is the monotone path on $b$ vertices. So against a monotone path the ordering of the cycle plays no role. Against a triangle it does, as we will see.
+Values for small ordered graphs, mostly found by computer, are given in \cite{Basic,Brosch,Overman}. In the sources we searched we found no value of $\rl(C,K_3)$ for a non-monotone ordering $C$ of a cycle on $k$ vertices, for general $k$.
+
+The behaviour depends strongly on the ordering. Balko and Poljak~\cite{BP} proved that there are ordered matchings $M$ on $n$ vertices with $\rl(M,K_3)=\Omega((n/\log n)^{4/3})$. A perfect matching extends to a Hamiltonian cycle, so
+some orderings of the cycle have a superlinear Ramsey number versus the triangle. Here we determine the number exactly for an ordering that differs from the monotone one in two edges.
+
+\begin{definition}
+For $k\ge 4$, the \emph{twisted cycle} $T_k$ is the ordered graph on $[k]$ with edges $\{i,i+1\}$ for $2\le i\le k-2$, $\{1,k-1\}$, $\{1,k\}$ and $\{2,k\}$.
+\end{definition}
+
+So $T_k$ is $M_k$ with $\{1,2\}$, $\{k-1,k\}$ replaced by $\{1,k-1\}$, $\{2,k\}$ (\cref{fig:T7}); equivalently, $T_k$ is $M_k$ with its first and its last vertex exchanged. It is the cycle $1,k,2,3,\dots,k-1,1$, and it is invariant under the reversal $i\mapsto k+1-i$.
+
+\begin{figure}[ht]
+\centering
+\input{figures/fig_T7.tex}
+\caption{The monotone cycle $M_7$ and the twisted cycle $T_7$.}\label{fig:T7}
+\end{figure}
+
+\begin{theorem}\label{thm:main}
+$\rl(T_k,K_3)=3k-2$ for every $k\ge 7$.
+\end{theorem}
+
+The condition $k\ge 7$ is needed: a SAT computation gives $\rl(T_5,K_3)=12$ and $\rl(T_6,K_3)=15$, that is, $3k-3$ in both cases.
+\Cref{tab:status} shows how each range of $k$ is proved.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lll}
+\toprule
+Bound & Range & Method\\
+\midrule
+$\rl(T_k,K_3)\ge 3k-2$ & $k\ge 7$ & explicit colouring (\cref{sec:lower})\\
+$\rl(T_k,K_3)\le 3k-2$ & $k\ge 23$ & without computer (\cref{sec:count,sec:E,sec:large})\\
+ & $10\le k\le 22$ & same proof, local statement by SAT (Prop.~\ref{prop:Sk})\\
+ & $k=7,8,9$ & SAT only (Prop.~\ref{prop:small})\\
+\bottomrule
+\end{tabular}
+\caption{The parts of the proof of \cref{thm:main}.}\label{tab:status}
+\end{table}
+
+\paragraph{Outline of the upper bound.}
+A copy of $T_k$ needs a red increasing path on \emph{exactly} $k-2$ vertices between two prescribed vertices, while the standard labelling argument gives paths on \emph{at least} $k-2$ vertices.
+Property~\E{} in \cref{sec:count} says that this difference does not matter. If \E{} holds, a short count gives the sharp bound: a vertex that is preceded by a blue pair must have at least four red neighbours before it, and this forces the
+structure of the first few vertices (\cref{sec:count}). If \E{} fails, then some red path cannot be shortened by one or two vertices. This rigidity forces its middle part to be an interval in the vertex order, so that many vertices lie on one side of it, and they create a copy of $T_k$ (\cref{sec:E,sec:large}).
+
+\section{Preliminaries}\label{sec:prelim}
+
+A colouring of the complete graph on a finite ordered vertex set is \emph{good} if it has no red $T_k$ and no blue triangle. A \emph{red path} is always an increasing path all of whose edges are red, and its \emph{size} is its number of vertices.
+We write $\Nb(v)$ for the set of vertices joined to $v$ in blue. We put
+\[ l=k-2 . \]
+By the definition of $T_k$, a red copy of $T_k$ is the same as a choice of vertices
+\begin{equation}\label{eq:copy}
+x<s<t<y,\qquad xt,\ xy,\ sy\ \text{red},\qquad\text{and a red path of size exactly $l$ from $s$ to $t$.}
+\end{equation}
+Here $x,s,t,y$ play the roles of $1,2,k-1,k$. The colour of $xs$ is irrelevant.
+
+\begin{lemma}\label{lem:clique}
+In a colouring without blue triangle, $\Nb(v)$ is a red clique for every $v$. In a good colouring every red clique has at most $k-1=l+1$ vertices; in particular $|\Nb(v)|\le l+1$.
+\end{lemma}
+\begin{proof}
+Two vertices of $\Nb(v)$ joined in blue form a blue triangle with $v$. A red clique on $k$ vertices contains every ordered graph on $k$ vertices.
+\end{proof}
+
+For vertices $s<v$ let $h_s(v)$ be the size of a longest red path from $s$ to $v$, and $h_s(v)=0$ if there is none. Put $h_s(s)=1$, and $h_s(v)=0$ for $v<s$.
+If $u<v$, $uv$ is red and $h_s(u)\ge 1$, then $h_s(v)\ge h_s(u)+1$.
+
+\begin{lemma}\label{lem:height}
+If there is no blue triangle, then for every $s$ and $j\ge 1$ at most two vertices $v$ satisfy $h_s(v)=j$. For $j=1$ the only one is $s$.
+\end{lemma}
+\begin{proof}
+If $u<v$, $h_s(u)=h_s(v)=j$ and $uv$ is red, then $h_s(v)\ge j+1$, a contradiction. So the vertices with $h_s(v)=j$ form a blue clique.
+\end{proof}
+
+\section{The lower bound}\label{sec:lower}
+
+\begin{proposition}\label{prop:lower}
+For every $k\ge 7$ there is a good colouring on $3k-3$ vertices. Hence $\rl(T_k,K_3)\ge 3k-2$.
+\end{proposition}
+
+\paragraph{Construction.} Let $l=k-2\ge 5$, $p=\lfloor l/2\rfloor$, $u=\lfloor (l-1)/2\rfloor$ and $q=l+p$. Then
+\begin{equation}\label{eq:pu}
+p+u=l-1,\qquad 2\le u\le p\le l-3 .
+\end{equation}
+The vertices are, in this order, $L_0,L_1$, then $(1,0),(1,1),(2,0),(2,1),\dots,(q,0),(q,1)$, then $R_0,R_1$. If $l$ is even, the vertex $(q,0)$ is deleted.
+The number of vertices is $2(l+\frac{l-1}2)+4=3l+3$ for odd $l$ and $2(l+\frac l2)-1+4=3l+3$ for even $l$, that is, $3k-3$.
+
+We call $(i,c)$ a \emph{block vertex} with \emph{block} $i$ and \emph{level} $c\in\{0,1\}$. The blue edges are the following, and all other edges are red:
+\begin{itemize}[itemsep=1pt]
+\item $L_sR_t$ for all $s,t\in\{0,1\}$;
+\item $L_s(j,s)$ for $j\ge l-1+s$, and $(i,t)R_t$ for $i\le p+1+t$;
+\item $(i,c)(j,c)$ for $j-i\ge l$ and $c\in\{0,1\}$;
+\item $(i,0)(j,1)$ for $0\le j-i\le p$, and $(i,1)(j,0)$ for $1\le j-i\le u$.
+\end{itemize}
+
+\begin{proof}[Proof that there is no blue triangle]
+As $L_0L_1$ and $R_0R_1$ are red, a blue triangle contains at most one $L_s$ and at most one $R_t$.
+\begin{itemize}[itemsep=1pt]
+\item $L_s,R_t,(j,c)$: then $c=s=t$ and $l-1+s\le j\le p+1+s$, so $l\le p+2$, against \eqref{eq:pu}.
+\item $L_s$ and two block vertices: both have level $s$, say $(i,s),(j,s)$ with $i<j$. Then $i\ge l-1+s$ and $j\ge i+l\ge 2l-1>l+p=q$, a contradiction.
+\item $R_t$ and two block vertices: both have level $t$, say $(i,t),(j,t)$ with $i<j$. Then $j\ge i+l\ge l+1$, but $j\le p+1+t\le p+2\le l-1$.
+\item Three block vertices of one level: the largest and the smallest block differ by at least $2l>q$.
+\item Two block vertices of level $c$ in blocks $i<j$ and one of the other level in block $m$. Then $j-i\ge l$. If $c=0$, then $-u\le m-i\le p$ and $-u\le m-j\le p$; if $c=1$, then
+$-p\le m-i\le u$ and $-p\le m-j\le u$. In both cases $j-i\le p+u=l-1$, a contradiction.\qedhere
+\end{itemize}
+\end{proof}
+
+For $k\in\{5,6\}$ we have $l=p+2$, and the same colouring contains the blue triangle $L_0,(l-1,0),R_0$.
+
+\begin{proof}[Proof that there is no red $T_k$]
+Let $b(v)$ be the block of a block vertex $v$. Along a red edge from a block vertex to a later one, the block grows by at least $1$ if the level does not change, by at least $p+1$ if it changes from $0$ to $1$, and by at least $u+1$ if it changes from $1$ to $0$.
+On the same level it grows by at most $l-1$. Hence for a red path of size $m$ from $v$ to $w$ consisting of block vertices, the \emph{displacement} $b(w)-b(v)$ satisfies
+\begin{equation}\label{eq:disp}
+b(w)-b(v)\ \ge\
+\begin{cases*}
+m-1 & if the level never changes,\\
+m-1+p & if it changes once, from $0$ to $1$,\\
+m-1+u & if it changes once, from $1$ to $0$,\\
+m-1+p+u & if it changes at least twice.
+\end{cases*}
+\end{equation}
+Suppose there is a copy of $T_k$, given by $x<s<t<y$ as in \eqref{eq:copy}.
+
+\begin{caselist}
+\item \emph{$s\in\{L_0,L_1\}$.} Then $x=L_0$ and $s=L_1$. As $xy$ and $sy$ are red, $y$ is not in $\{R_0,R_1\}$, so $y$ and $t$ are block vertices.
+Since $L_1y$ is red, $b(y)\le l-1$ if $y$ has level $1$; since $L_0y$ is red, $b(y)\le l-2$ if $y$ has level $0$. So $b(t)\le b(y)\le l-1$.
+The $l-1$ path vertices after $L_1$ are block vertices. If their level changes, then $b(t)\ge 1+(l-2)+u\ge l+1$, a contradiction. If not, $b(t)\ge l-1$, so $b(t)=b(y)=l-1$, and as $t<y$, $t=(l-1,0)$. But $L_0(l-1,0)$ is blue, so $xt$ is blue, a contradiction.
+
+\item \emph{$t\in\{R_0,R_1\}$.} Then $t=R_0$, $y=R_1$, and $x,s$ are block vertices because $xy,sy$ are red. As $xR_0$ and $xR_1$ are red, $x=(i,0)$ with $i\ge p+2$ or $x=(i,1)$ with $i\ge p+3$. As $sR_1$ is red and $s>x$, in both cases $b(s)\ge p+3$.
+The first $l-1$ path vertices are block vertices, so the last of them has block at least $p+3+(l-2)=q+1$, a contradiction.
+
+\item \emph{All other cases.} As $x<s<t<y$, we have $s\notin\{R_0,R_1\}$ and $t\notin\{L_0,L_1\}$. So $s$ and $t$ are block vertices, hence so are all path vertices, and $b(t)-b(s)\le q-1=l+p-1$. As $xy$ is red, not both $x\in\{L_0,L_1\}$ and $y\in\{R_0,R_1\}$ hold. We use \eqref{eq:disp} with $m=l$.
+\begin{enumerate}[label=(\roman*),leftmargin=*,itemsep=2pt]
+\item \emph{At least two level changes}: the displacement is at least $2l-2>q-1$, a contradiction.
+\item \emph{One change, from $0$ to $1$}: the displacement is at least $l-1+p=q-1$, so $s=(1,0)$ and $t=(q,1)$. Then $x<s$ gives $x\in\{L_0,L_1\}$ and $y>t$ gives $y\in\{R_0,R_1\}$, a contradiction.
+\item \emph{One change, from $1$ to $0$}: the displacement is at least $l-1+u$. If $l$ is odd, $u=p$, so $s=(1,1)$ and $t=(q,0)$. If $l$ is even, $u=p-1$ and $(q,0)$ does not exist, so $s=(1,1)$ and $t=(q-1,0)$.
+If $x$ is a block vertex, then $x=(1,0)$ has the same level as $t$, and $b(t)-b(x)\ge q-2=l+p-2\ge l$, so $xt$ is blue, a contradiction. So $x\in\{L_0,L_1\}$ and $y$ is a block vertex. As $y>t$ and $(q,0)$ is not available when $l$ is even, $y$ has level $1$, and $b(y)-b(s)\ge q-2\ge l$, so $sy$ is blue, a contradiction.
+\item \emph{No change.} Let $c$ be the common level and $c'=1-c$. Then $b(t)-b(s)\ge l-1$, so $b(t)\ge l$ and $b(s)\le q-l+1=p+1$.
+If $x$ is a block vertex, its level is $c'$: otherwise $b(x)\le b(s)-1$, so $b(t)-b(x)\ge l$ and $xt$ is blue. In the same way, if $y$ is a block vertex, its level is $c'$.
+\begin{itemize}[itemsep=1pt]
+\item $x$ and $y$ are block vertices. If $c=0$, then $b(x)\le b(s)-1$ and $b(y)\ge b(t)$; if $c=1$, then $b(x)\le b(s)$ and $b(y)\ge b(t)+1$. So $b(y)-b(x)\ge l$ and $xy$ is blue.
+\item $x=L_a$ and $y$ is a block vertex. As $xt$ is red and $b(t)\ge l\ge l-1+a$, we get $a\ne c$, so $a=c'$. Then $b(y)\ge b(t)\ge l-1+a$, and $xy$ is blue.
+\item $x$ is a block vertex and $y=R_a$. As $sy$ is red and $b(s)\le p+1$, we get $a=c'$. Then $b(x)\le b(s)\le p+1$, and $xy$ is blue.
+\end{itemize}
+Each of the three contradicts that $xy$ is red.
+\end{enumerate}
+\end{caselist}
+This proves \cref{prop:lower}.
+\end{proof}
+
+\section{The upper bound: counting}\label{sec:count}
+
+To prove $\rl(T_k,K_3)\le 3k-2$ we have to show that no good colouring exists on $N$ vertices for any $N\ge 3k-2$. The restriction of a good colouring to its first $3k-2$ vertices is again good, so it is enough to consider $N=3k-2$.
+\textbf{From now on we fix a good colouring on a vertex set $V$ with}
+\begin{equation}\label{eq:n}
+n=|V|=3k-2=3l+4 ,
+\end{equation}
+and we look for a contradiction. For a vertex $s$ let
+\begin{align*}
+\Low_s&=\{v:1\le h_s(v)\le l-1\}, & H_s&=\{v:h_s(v)\ge l\},\\
+I(s)&=\{v<s: vs\text{ red}\}, & A_s&=\{v\in H_s: sv\text{ red}\}.
+\end{align*}
+By \cref{lem:height}, $|\Low_s|\le 1+2(l-2)=2l-3$. The following property says that ``at least $l$'' is as good as ``exactly $l$''.
+
+\begin{definition}
+\emph{Property} \E: there are no vertices $x<s<t<y$ with $xt,xy,sy$ red and $h_s(t)\ge l$.
+\end{definition}
+
+In this section we show that \E{} leads to a contradiction. \Cref{sec:E,sec:large,sec:computer} prove \E.
+
+\begin{lemma}\label{lem:basic}
+For every vertex $s$, $n\le 3l-2+|I(s)|+|A_s|$.
+\end{lemma}
+\begin{proof}
+Let $v\ne s$ be outside $\Low_s\cup I(s)\cup A_s$. If $v<s$, then $vs$ is blue as $v\notin I(s)$. If $v>s$ and $h_s(v)=0$, then $sv$ is blue, since a red edge gives $h_s(v)\ge2$. If $v\in H_s\setminus A_s$, then $sv$ is blue by definition.
+So all these vertices lie in $\Nb(s)$, and by \cref{lem:clique} there are at most $l+1$ of them. Hence $n\le(2l-3)+|I(s)|+|A_s|+(l+1)$.
+\end{proof}
+
+\begin{lemma}\label{lem:bluepair}
+Assume \E. If $a,b<s$ and $ab$ is blue, then $|A_s|\le2$ and $|I(s)|\ge4$.
+\end{lemma}
+\begin{proof}
+There is no blue triangle, so every $v\in A_s$ is joined in red to $a$ or to $b$. If two vertices $t<y$ of $A_s$ were both joined in red to $a$, then $a<s<t<y$, the edges $at,ay,sy$ are red and $h_s(t)\ge l$, against \E{} with $x=a$. The same holds for $b$. So $|A_s|\le2$, and \cref{lem:basic} gives $3l+4\le 3l+|I(s)|$.
+\end{proof}
+
+Let $x_1<x_2<x_3<x_4$ be the first four vertices.
+
+\begin{lemma}\label{lem:first}
+Assume \E. Then $x_1x_2x_3$ is a red triangle.
+\end{lemma}
+\begin{proof}
+Otherwise two of $x_1,x_2,x_3$ are joined in blue, and \cref{lem:bluepair} with $s=x_4$ gives $|I(x_4)|\ge4$. But only three vertices precede $x_4$.
+\end{proof}
+
+\begin{lemma}\label{lem:Z}
+Assume \E. The set $Z=\{v>x_3:h_{x_3}(v)=0\}$ has at most one vertex.
+\end{lemma}
+\begin{proof}
+Suppose $|Z|\ge2$ and let $z_1<z_2$ be its two smallest vertices. Let $w\in I(z_2)$. Then $w\ne x_3$ and $h_{x_3}(w)=0$, since otherwise $h_{x_3}(z_2)\ge2$. So $w\in\{x_1,x_2,z_1\}$, and $|I(z_2)|\le3$.
+But $x_3<z_1<z_2$ and $x_3z_1$ is blue, so \cref{lem:bluepair} with $s=z_2$ gives $|I(z_2)|\ge4$, a contradiction.
+\end{proof}
+
+\begin{lemma}\label{lem:F}
+Assume \E. Let $F$ be the set of vertices of $H=H_{x_3}$ that are joined in red to at least two of $x_1,x_2,x_3$. Then $|F|\le2$ and $H\setminus F$ is a red clique.
+\end{lemma}
+\begin{proof}
+Let $m_i$ be the smallest vertex of $H$ joined in red to $x_i$, for $i=1,2$, if there is one. Suppose that $y\in H$ is joined in red to $x_i$ and to $x_j$, where $i<j\le 3$, and that $y\neq m_i$. Then $x_i<x_j<m_i<y$, and the edges $x_im_i,x_iy,x_jy$ are red.
+Also $h_{x_j}(m_i)\ge h_{x_3}(m_i)\ge l$, because $x_jx_3$ is red or $j=3$ (\cref{lem:first}). This contradicts \E{} with $x=x_i$, $s=x_j$, $t=m_i$. So $y=m_i$, and therefore $F\subseteq\{m_1,m_2\}$.
+
+Every vertex of $H\setminus F$ is joined in blue to at least two of $x_1,x_2,x_3$. So any two of them have a common blue neighbour, and by \cref{lem:clique} they are joined in red.
+\end{proof}
+
+\begin{proposition}\label{prop:cond}
+If \E{} holds, then no good colouring on $3k-2$ vertices exists.
+\end{proposition}
+\begin{proof}
+The set $V$ is the union of $\Low_{x_3}$, $\{x_1,x_2\}$, $Z$, $F$ and $H\setminus F$. By \cref{lem:clique,lem:height,lem:Z,lem:F},
+\[ n\le(2l-3)+2+1+2+(l+1)=3l+3, \]
+which contradicts \eqref{eq:n}.
+\end{proof}
+
+\section{Property \texorpdfstring{\E}{(E)}: a rigid path}\label{sec:E}
+
+Suppose that \E{} fails, and let $x<s<t<y$ be vertices with $xt,xy,sy$ red and $h_s(t)\ge l$. We keep $x,s,y$ fixed and choose $t$ as small as possible. Let $M=h_s(t)$ and let $s=p_1<p_2<\dots<p_M=t$ be a longest red path from $s$ to $t$. Then
+\begin{equation}\label{eq:hp}
+h_s(p_i)=i\qquad(1\le i\le M).
+\end{equation}
+By the choice of $t$, the edges $xp_i$ with $l\le i<M$ are blue, so $p_l,\dots,p_{M-1}$ form a red clique. Moreover,
+\begin{equation}\label{eq:star}
+\text{there is no red path of size exactly $l$ from $s$ to $t$,}
+\end{equation}
+since together with $x$ and $y$ it would be a red $T_k$. In particular $M\ge l+1$. We define a red path $q_1<\dots<q_N$ from $s$ to $t$ in two cases:
+\begin{itemize}[itemsep=1pt]
+\item \emph{Case 1}: $M=l+1$. Then $N=l+1$ and $q_i=p_i$ for all $i$.
+\item \emph{Case 2}: $M\ge l+2$. Then $N=l+2$, $q_i=p_i$ for $i\le l$, $q_{l+1}=p_{M-1}$ and $q_{l+2}=t$.
+\end{itemize}
+A \emph{short chord} is an edge $q_aq_{a+2}$. Two short chords $q_aq_{a+2}$ and $q_bq_{b+2}$ are \emph{separated} if $|a-b|\ge2$.
+
+\begin{lemma}\label{lem:chords}
+In Case 1, all edges $q_aq_{a+2}$ are blue. In Case 2, all edges $q_aq_{a+3}$ are blue, and no two separated short chords are both red.
+\end{lemma}
+\begin{proof}
+Otherwise we can remove one inner vertex (Case 1) or two inner vertices (Case 2) from $q_1,\dots,q_N$ and get a red path of size $l$ from $s$ to $t$, against \eqref{eq:star}.
+\end{proof}
+
+\begin{lemma}\label{lem:between1}
+In Case 1, for $3\le a\le l-2$ there is no vertex $v$ with $q_a<v<q_{a+1}$.
+\end{lemma}
+\begin{proof}
+Suppose that there is one.
+\begin{itemize}[itemsep=1pt]
+\item $vq_a$ and $vq_{a+1}$ are red. Then $h_s(q_{a+1})\ge a+2$, against \eqref{eq:hp}.
+\item $vq_a$ is blue. By \cref{lem:chords}, $q_{a-2}q_a$ and $q_aq_{a+2}$ are blue, so $vq_{a-2}$ and $vq_{a+2}$ are red. If $vq_{a-1}$ is red, replace $q_a,q_{a+1}$ by $v$ in the path. If $vq_{a-1}$ is blue, then $vq_{a+1}$ is red, because $q_{a-1}q_{a+1}$ is blue, and we replace $q_{a-1},q_a$ by $v$.
+\item $vq_a$ is red and $vq_{a+1}$ is blue. Then $vq_{a+3}$ is red, because $q_{a+1}q_{a+3}$ is blue. Replace $q_{a+1},q_{a+2}$ by $v$.
+\end{itemize}
+In the last two items we obtain a red path of size $N-1=l$ from $s$ to $t$, against \eqref{eq:star}.
+\end{proof}
+
+\begin{lemma}\label{lem:between2}
+In Case 2, for $4\le a\le l-2$ there is no vertex $v$ with $q_a<v<q_{a+1}$.
+\end{lemma}
+\begin{proof}
+Suppose that there is one. If three consecutive vertices of the path can be replaced by $v$, we get a red path of size $N-2=l$ from $s$ to $t$, against \eqref{eq:star}. We use repeatedly that all $q_iq_{i+3}$ are blue.
+\begin{itemize}[itemsep=1pt]
+\item $vq_a$ and $vq_{a+1}$ are red. As $a+1\le l$, this contradicts \eqref{eq:hp} as before.
+\item $vq_a$ is blue. Then $vq_{a-3}$ and $vq_{a+3}$ are red.
+If $vq_{a+1}$ is red, replace $q_{a-2},q_{a-1},q_a$ by $v$. So $vq_{a+1}$ is blue.
+If $vq_{a-1}$ is red, replace $q_a,q_{a+1},q_{a+2}$ by $v$. So $vq_{a-1}$ is blue, and hence $vq_{a+2}$ is red.
+If $vq_{a-2}$ is red, replace $q_{a-1},q_a,q_{a+1}$ by $v$. So $vq_{a-2}$ is blue. But then $v,q_{a-2},q_{a+1}$ is a blue triangle.
+\item $vq_a$ is red and $vq_{a+1}$ is blue. Then $vq_{a+4}$ is red. Replace $q_{a+1},q_{a+2},q_{a+3}$ by $v$.\qedhere
+\end{itemize}
+\end{proof}
+
+So the middle part of the path is an interval of $V$. We put
+\[
+\begin{array}{llll}
+\text{Case 1:}& \Left=\{v:v<q_3\}, & \Mid=\{q_3,\dots,q_{l-1}\}, & \Right=\{v:v>q_{l-1}\},\\
+\text{Case 2:}& \Left=\{v:v<q_4\}, & \Mid=\{q_4,\dots,q_{l-1}\}, & \Right=\{v:v>q_{l-1}\}.
+\end{array}
+\]
+By \cref{lem:between1,lem:between2}, $V=\Left\cup\Mid\cup\Right$ if $l\ge6$, and so
+\begin{equation}\label{eq:sides}
+|\Left|+|\Right|=\begin{cases*}3l+4-(l-3)=2l+7&in Case 1,\\3l+4-(l-4)=2l+8&in Case 2.\end{cases*}
+\end{equation}
+In both cases one of the two sides has at least $l+4$ vertices. This leads to a statement about a rigid path and the vertices on one side of it.
+
+\begin{definition}\label{def:S}
+Let $i\in\{1,2\}$. \emph{Statement} $S^i_k$: consider a colouring on $u_1<\dots<u_{l-1}<w_1<\dots<w_{l+4}$ without blue triangle such that $u_1,\dots,u_{l-1}$ is a red path and
+\begin{itemize}[itemsep=1pt]
+\item for $i=1$: all edges $u_au_{a+2}$ are blue;
+\item for $i=2$: all edges $u_au_{a+3}$ are blue, and $u_au_{a+2}$, $u_bu_{b+2}$ are not both red when $|a-b|\ge2$.
+\end{itemize}
+Then there is a red $T_k$.
+\end{definition}
+
+\begin{proposition}\label{prop:reduce}
+Let $k\ge8$. If $S^1_k$ is true, Case 1 is impossible. If $S^2_k$ is true, Case 2 is impossible. So if both are true, \E{} holds.
+\end{proposition}
+\begin{proof}
+If $|\Right|\ge l+4$, apply $S^i_k$ to $q_1,\dots,q_{l-1}$ and $l+4$ vertices of $\Right$; the conditions hold by \cref{lem:chords}. If $|\Left|\ge l+4$, reverse the vertex order. The graph $T_k$ is invariant under reversal, so the reversed colouring is good. Apply $S^i_k$ in the reversed order to
+$l+4$ vertices of $\Left$ and the $l-1$ path vertices $q_3,\dots,q_{l+1}$ (Case 1) or $q_4,\dots,q_{l+2}$ (Case 2). The conditions of \cref{def:S} are invariant under reversal. In all cases we get a red $T_k$, a contradiction.
+\end{proof}
+
+\section{The local statement for large \texorpdfstring{$k$}{k}}\label{sec:large}
+
+\begin{lemma}\label{lem:seven}
+Let $p_1<\dots<p_7$ be a red path in a colouring without blue triangle, and suppose that all edges $p_ap_{a+2}$ are blue.
+\begin{enumerate}[label=(\alph*),itemsep=1pt]
+\item If some $p_ap_{a+3}$ is red, one can remove exactly $2$, and also exactly $3$, inner vertices so that the rest is a red path from $p_1$ to $p_7$.
+\item If all $p_ap_{a+3}$ are blue, one can remove exactly $3$, exactly $4$, and exactly $5$ inner vertices in this way.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+As $p_1p_3$ and $p_3p_5$ are blue, $p_1p_5$ is red, and we can remove $p_2,p_3,p_4$. In (a) we can also remove $p_{a+1},p_{a+2}$. In (b), $p_1p_4$ and $p_4p_6$ are blue, so $p_1p_6$ is red and we can remove four vertices; and $p_1p_4$, $p_4p_7$ are blue, so $p_1p_7$ is red and we can remove five.
+\end{proof}
+
+\begin{proposition}\label{prop:large}
+$S^1_k$ and $S^2_k$ are true for every $k\ge23$.
+\end{proposition}
+\begin{proof}
+Now $l\ge21$. Consider a colouring as in \cref{def:S}, and let $d=2$ if $i=1$ and $d=3$ if $i=2$. So all edges $u_au_{a+d}$ are blue. Let $W=\{w_1,\dots,w_{l+4}\}$.
+
+\emph{Choice of $x,s,t,y$.} Every $v\in W$ is joined in red to $u_1$ or $u_{1+d}$, and to $u_2$ or $u_{2+d}$. So $v$ is joined in red to both vertices of at least one of the following pairs $(x,s)$, where $x<s$:
+\begin{equation}\label{eq:types}
+(u_1,u_2),\qquad (u_1,u_{2+d}),\qquad (u_2,u_{1+d}),\qquad (u_{1+d},u_{2+d}).
+\end{equation}
+Note the order in the third pair: if $v$ is joined in red to $u_{1+d}$ and $u_2$, then $x=u_2$ and $s=u_{1+d}$, because $2<1+d$.
+For $v\in W$ let $h_W(v)$ be the size of a longest red path inside $W$ that ends at $v$. As in \cref{lem:height}, each value is taken at most twice. So at most $20$ vertices of $W$ have $h_W(v)\le10$, and at least $l+4-20\ge5$ vertices have $h_W(v)\ge11$.
+Two of these, say $t<y$, have the same pair $(x,s)$ in \eqref{eq:types}. So $xt,xy,sy$ are red. We write $s=u_b$; then $b\le2+d\le5$.
+
+\emph{A long path from $s$ to $t$.} Let $w'_1<\dots<w'_h=t$ be a red path in $W$ with $h\ge11$. As $u_{l-1-d}u_{l-1}$ is blue, $w'_1$ is joined in red to $u_{l-1}$ or to $u_{l-1-d}$. So there is a red path $s=r_1<\dots<r_{M'}=t$ that begins with $u_b,u_{b+1},\dots,u_{l-1-d}$, and
+\[ M'\ge(l-1-d)-b+1+11\ge l+3, \]
+where equality in the last step is possible only for $d=3$, $b=5$.
+
+\emph{Adjusting the end.} Let $m\ge l+3$ be minimal such that $xr_m$ is red; $m$ exists, since $xt$ is red. If $m\le l+4$, take the path $r_1,\dots,r_m$. If $m\ge l+5$, then $r_{l+3},\dots,r_{m-1}$ are joined in blue to $x$, so they form a red clique, and we take $r_1,\dots,r_{l+3},r_{m-1},r_m$.
+This is a red path from $s$ to $t'=r_m$ of size $l+3$, $l+4$ or $l+5$, with $t'\le t<y$ and $xt'$ red. It still begins with $u_b,\dots,u_{l-1-d}$, because these are fewer than $l+3$ vertices.
+
+\emph{Adjusting the size.} It remains to remove exactly $3$, $4$ or $5$ inner vertices of $u_b,\dots,u_{l-1-d}$. This part has $l-d-b\ge l-8\ge13$ vertices, so it contains two segments of $7$ consecutive path vertices that share only an endpoint, and removals in the two segments are independent.
+\begin{itemize}[itemsep=1pt]
+\item $i=1$: \cref{lem:seven} applies to both segments. If one of them is of type (b), it allows $3$, $4$ and $5$. If both are of type (a), use $3$, $2+2$ and $2+3$.
+\item $i=2$: a red short chord in the first segment and one in the second would be of the form $u_au_{a+2}$, $u_{a'}u_{a'+2}$ with $a'\ge a+2$, which is excluded. So one segment has no red short chord. All its edges $u_au_{a+3}$ are blue, so it is of type (b), which allows $3$, $4$ and $5$.
+\end{itemize}
+The result is a red path of size exactly $l$ from $s$ to $t'$. By \eqref{eq:copy}, together with $x$ and $y$ it is a red $T_k$.
+\end{proof}
+
+By \cref{prop:large,prop:reduce,prop:cond,prop:lower}, \cref{thm:main} holds for all $k\ge23$, without any computation.
+
+\section{The computer-assisted part}\label{sec:computer}
+
+For $7\le k\le22$ we use a SAT solver. We describe the formulas, so that the computations can be repeated independently.
+
+\subsection{Encoding}\label{sec:enc}
+
+Let the vertices be $1,\dots,n$. For $i<j$ the variable $x_{ij}$ is true if $ij$ is red. For $h<i<j$ the clause $x_{hi}\vee x_{ij}\vee x_{hj}$ excludes a blue triangle. Copies of $T_k$ are excluded through \eqref{eq:copy} with two families of auxiliary variables.
+\begin{itemize}[itemsep=1pt]
+\item \emph{Paths.} For $s<v$ and $2\le j\le l$, $P^s_{j,v}$ is implied by the existence of a red path of size exactly $j$ from $s$ to $v$. Here $P^s_{2,v}$ is $x_{sv}$ itself, and for $s<v<w$ and $3\le j\le l$ we have the clause $\neg P^s_{j-1,v}\vee\neg x_{vw}\vee P^s_{j,w}$.
+\item \emph{Common left neighbours.} For $s<v<w$, $C^s_{v,w}$ is implied by the existence of $a<s$ such that $av$ and $aw$ are red. The clauses are $\neg x_{s-1,v}\vee\neg x_{s-1,w}\vee C^s_{v,w}$ and $\neg C^{s-1}_{v,w}\vee C^s_{v,w}$.
+\item \emph{No copy.} For $s<t<y$ we have the clause $\neg P^s_{l,t}\vee\neg x_{sy}\vee\neg C^s_{t,y}$.
+\end{itemize}
+Let $\Phi_k(n)$ be this formula. It is satisfiable if and only if there is a good colouring on $n$ vertices. Indeed, for a good colouring we give each auxiliary variable the truth value of the statement that implies it, and all clauses hold.
+Conversely, in a satisfying assignment every auxiliary variable is true whenever that statement is true, so the last clauses exclude every copy \eqref{eq:copy}. No symmetry breaking is used in any formula below.
+
+\subsection{The range \texorpdfstring{$10\le k\le22$}{10<=k<=22}}
+
+\begin{proposition}\label{prop:Sk}
+$S^1_k$ and $S^2_k$ are true for $10\le k\le22$.
+\end{proposition}
+\begin{proof}[Proof (computer)]
+Take $\Phi_k(2l+3)$ on the vertices $u_1,\dots,u_{l-1},w_1,\dots,w_{l+4}$ in this order. Add the unit clauses that make the path $u_1,\dots,u_{l-1}$ red and the edges $u_au_{a+2}$ (for $i=1$) or $u_au_{a+3}$ (for $i=2$) blue, and for $i=2$ also the clause
+$\neg x_{u_au_{a+2}}\vee\neg x_{u_bu_{b+2}}$ for all $b\ge a+2$. The formula is unsatisfiable if and only if $S^i_k$ is true. All $26$ formulas are unsatisfiable. The solver needed at most $1.5$ seconds for each, and every proof was checked (\cref{sec:check}).
+\end{proof}
+
+We ran the same computation for $23\le k\le26$, where it agrees with \cref{prop:large}. The statement $S^1_9$ is also true, but $S^1_7,S^2_7,S^1_8,S^2_8$ and $S^2_9$ are false, so this method needs $k\ge10$.
+
+\subsection{The cases \texorpdfstring{$k=7,8,9$}{k=7,8,9}}
+
+\begin{proposition}\label{prop:small}
+There is no good colouring on $19$ vertices for $k=7$, none on $22$ vertices for $k=8$, and none on $25$ vertices for $k=9$.
+\end{proposition}
+\begin{proof}[Proof (computer)]
+The formulas $\Phi_7(19)$, $\Phi_8(22)$ and $\Phi_9(25)$ are unsatisfiable. The solver needed $15$ seconds, $220$ seconds and $1923$ seconds, and all three proofs were checked.
+\end{proof}
+
+In the same way $\Phi_5(12)$ and $\Phi_6(15)$ are unsatisfiable, while $\Phi_5(11)$ and $\Phi_6(14)$ are satisfiable. This gives the values for $k=5,6$ stated in the introduction.
+
+\begin{proof}[Proof of \cref{thm:main}]
+The lower bound is \cref{prop:lower}. For the upper bound, it is enough to exclude good colourings on exactly $3k-2$ vertices, as explained at the beginning of \cref{sec:count}. For $k\ge10$, \E{} holds by \cref{prop:large,prop:Sk,prop:reduce}, and \cref{prop:cond} completes the proof.
+For $k=7,8,9$ use \cref{prop:small}.
+\end{proof}
+
+\subsection{Checking}\label{sec:check}
+
+All formulas used in the proof were solved with CaDiCaL~3.1.1~\cite{cadical}. Its DRAT proofs were verified with \texttt{drat-trim}~\cite{drat}, which also removed the parts that are not needed; the shortened proofs were verified again, and these are the ones in the data package. A verified proof guarantees that the formula is unsatisfiable. It does not guarantee that the formula expresses the statement; for this we rely on \cref{sec:enc} and on the following tests.
+\begin{itemize}[itemsep=1pt]
+\item A second program, \texttt{independent\_check.py}, was written separately and uses a different encoding. It has path variables for the red paths of each size, but no variables $C^s_{v,w}$; instead there is one clause $\neg x_{at}\vee\neg x_{ay}\vee\neg x_{sy}\vee\neg P^s_{l,t}$ for all $a<s<t<y$.
+It gave the same answers (without certificates, with CaDiCaL~1.5.3) for $S^1_k$ and $S^2_k$ with $7\le k\le26$, for the values $\rl(T_5,K_3)=12$, $\rl(T_6,K_3)=15$ and $\rl(T_7,K_3)=19$, and for $k=9$, where $24$ vertices are satisfiable and $25$ are not.
+\item $S^1_k$ and $S^2_k$ for $k=9,10,11$ were also encoded without auxiliary variables, with one clause for each $k$-subset of the vertices. The answers were the same, including the failure of $S^2_9$.
+\item \Cref{lem:between1,lem:between2} were confirmed by a separate SAT computation for $6\le l\le12$ and every $a$ in the stated ranges.
+\item The colouring of \cref{sec:lower} was checked by a program for $7\le k\le40$.
+\end{itemize}
+
+\section{Remarks}\label{sec:remarks}
+
+\paragraph{Extremal colourings.}
+Every good colouring can be turned into one whose blue graph is a maximal triangle-free graph by recolouring red edges blue. We listed all good colourings of this kind on $3k-3$ vertices for $k=7,8,9$ with a SAT solver (without a certificate of completeness). \Cref{tab:ext} shows the result.
+For $k=7$ all of them have the same blue graph up to isomorphism of unordered graphs, but this does not continue. In all these colourings $x_1x_2$ is red, exactly one vertex is the end of a longest red path of size $1$, and exactly one is the end of a longest red path of size $2$; the next two sizes occur twice each.
+This observation led to the argument in \cref{sec:count}.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{ccccc}
+\toprule
+$k$ & vertices & colourings up to reversal & blue edges & blue graphs up to isomorphism\\
+\midrule
+$7$ & $18$ & $105$ & $53$ & $1$\\
+$8$ & $21$ & $1372$ & $72$ & $2$\\
+$9$ & $24$ & $14539$ & $94$ & $7$\\
+\bottomrule
+\end{tabular}
+\caption{Good colourings on $3k-3$ vertices with a maximal triangle-free blue graph.}\label{tab:ext}
+\end{table}
+
+\paragraph{A weaker bound with a simpler proof.}
+If one only uses that red paths of size at least $k+1$ can be shortened to size exactly $k-2$, and applies \cref{lem:basic}-type counts to about $\sqrt k$ initial vertices, one obtains $\rl(T_k,K_3)\le3k+\sqrt{4k-3}$ for $k\ge37$. We do not need this here.
+
+\paragraph{Questions.}
+\begin{enumerate}[itemsep=1pt]
+\item Is there a proof of \cref{thm:main} without a computer for all $k\ge7$?
+\item Among the orderings of the $7$-cycle, $T_7$ is the only one, up to reversal, with the largest Ramsey number versus the triangle, which is $19$ (computation with Kissat~4.0.5~\cite{kissat}, without certificates). Which orderings of the $k$-cycle maximise $\rl(\cdot,K_3)$ for larger $k$? By \cite{BP}, the maximum is superlinear.
+\item Is there an exact formula for $\rl(T_k,K_r)$ or $\rl(T_k,T_k)$? For $k=4$, $\rl(T_4,T_4)=10$ is known \cite{BCKK}.
+\item The \emph{cyclic} Ramsey number of \cite{Basic} is defined in the same way, but only the cyclic order of the vertices has to be preserved. For $T_k$ versus $K_3$ it is $3k-6$ for $k=5,6,7,8$ (computation, without certificates), while for $M_k$ versus $K_3$ it is $3k-3$ \cite[Corollary~4.11]{Basic}. So in the cyclic setting $T_k$ has the smaller number of the two, and in the ordered setting, for $k\ge7$, the larger one. Is the cyclic number equal to $3k-6$ for all $k\ge5$?
+\end{enumerate}
+
+\section*{Data availability}
+The programs, the formulas (or the programs that generate them), the shortened and verified proofs, the colourings and the logs are available at \todo{data DOI}.
+
+\section*{Use of AI tools}
+\todo{To be completed and confirmed by the author before submission. Suggested text:} The colourings, the proofs and the programs in this paper were developed with substantial help from AI systems (large language models). The proofs were read again, and the computations of \cref{prop:Sk,prop:small} were repeated with a separately written encoding. \todo{State who or which system wrote the second program and reread the proofs.}
+\todo{State here what the author and any human reader have checked.} The author takes full responsibility for the content.
+
+\bibliographystyle{abbrvnat}
+\bibliography{refs}
+\end{document}

@@ -1,0 +1,15 @@
+k 9 case C2 Left 4 Right 18 n 25 s UNSATISFIABLE 3.7s drat-trim: s VERIFIED bytes 4748920 sha256(cnf) 71fb1695dffde2d0
+k 9 case C2 Left 6 Right 16 n 25 s UNSATISFIABLE 11.4s drat-trim: s VERIFIED bytes 15484150 sha256(cnf) 5c0bf20be631d171
+k 9 case C2 Left 5 Right 17 n 25 s UNSATISFIABLE 12.4s drat-trim: s VERIFIED bytes 13470356 sha256(cnf) 6a22170678923e0d
+k 9 case C2 Left 7 Right 15 n 25 s UNSATISFIABLE 30.8s drat-trim: s VERIFIED bytes 32491349 sha256(cnf) 4d4825a8282a9272
+k 9 case C2 Left 8 Right 14 n 25 s UNSATISFIABLE 24.5s drat-trim: s VERIFIED bytes 29979263 sha256(cnf) fcd79a2e82b11ced
+k 9 case C2 Left 9 Right 13 n 25 s UNSATISFIABLE 33.4s drat-trim: s VERIFIED bytes 41340589 sha256(cnf) f24c46c804bccdb6
+k 9 case C2 Left 12 Right 10 n 25 s UNSATISFIABLE 26.0s drat-trim: s VERIFIED bytes 31108358 sha256(cnf) f95edf07b69e48e2
+k 9 case C2 Left 10 Right 12 n 25 s UNSATISFIABLE 50.0s drat-trim: s VERIFIED bytes 58468230 sha256(cnf) 3832eca00f9da505
+k 9 case C2 Left 13 Right 9 n 25 s UNSATISFIABLE 21.5s drat-trim: s VERIFIED bytes 25268942 sha256(cnf) 0b44e4305736c8f8
+k 9 case C2 Left 11 Right 11 n 25 s UNSATISFIABLE 68.3s drat-trim: s VERIFIED bytes 66842854 sha256(cnf) 06c549574d6c8675
+k 9 case C2 Left 14 Right 8 n 25 s UNSATISFIABLE 26.5s drat-trim: s VERIFIED bytes 32932880 sha256(cnf) 3971ac305d57c9ae
+k 9 case C2 Left 15 Right 7 n 25 s UNSATISFIABLE 21.2s drat-trim: s VERIFIED bytes 24397030 sha256(cnf) 4a5450e487baa93e
+k 9 case C2 Left 17 Right 5 n 25 s UNSATISFIABLE 14.4s drat-trim: s VERIFIED bytes 13425757 sha256(cnf) b14d512e987af292
+k 9 case C2 Left 18 Right 4 n 25 s UNSATISFIABLE 6.2s drat-trim: s VERIFIED bytes 6535538 sha256(cnf) 7e4e56a66c13daa0
+k 9 case C2 Left 16 Right 6 n 25 s UNSATISFIABLE 19.8s drat-trim: s VERIFIED bytes 17825073 sha256(cnf) f7b5dc09a83b3086

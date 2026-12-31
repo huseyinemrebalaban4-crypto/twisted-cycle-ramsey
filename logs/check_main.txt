@@ -1,0 +1,9 @@
+construction k 7 {'Efail': 0, 'P1': 0, 'P2': 0, 'tri': True, 'Z': 3, 'E': 2, 'clique': True, 'zok': True, 'lowslack': 0, 'sum_': 0}
+construction k 8 {'Efail': 0, 'P1': 0, 'P2': 0, 'tri': True, 'Z': 4, 'E': 2, 'clique': True, 'zok': True, 'lowslack': 0, 'sum_': 0}
+construction k 9 {'Efail': 0, 'P1': 0, 'P2': 0, 'tri': True, 'Z': 4, 'E': 2, 'clique': True, 'zok': True, 'lowslack': 0, 'sum_': 0}
+construction k 10 {'Efail': 0, 'P1': 0, 'P2': 0, 'tri': True, 'Z': 5, 'E': 2, 'clique': True, 'zok': True, 'lowslack': 0, 'sum_': 0}
+construction k 11 {'Efail': 0, 'P1': 0, 'P2': 0, 'tri': True, 'Z': 5, 'E': 2, 'clique': True, 'zok': True, 'lowslack': 0, 'sum_': 0}
+construction k 13 {'Efail': 0, 'P1': 0, 'P2': 0, 'tri': True, 'Z': 6, 'E': 2, 'clique': True, 'zok': True, 'lowslack': 0, 'sum_': 0}
+construction k 20 {'Efail': 0, 'P1': 0, 'P2': 0, 'tri': True, 'Z': 10, 'E': 2, 'clique': True, 'zok': True, 'lowslack': 0, 'sum_': 0}
+construction k 37 {'Efail': 0, 'P1': 0, 'P2': 0, 'tri': True, 'Z': 18, 'E': 2, 'clique': True, 'zok': True, 'lowslack': 0, 'sum_': 0}
+construction k 60 {'Efail': 0, 'P1': 0, 'P2': 0, 'tri': True, 'Z': 30, 'E': 2, 'clique': True, 'zok': True, 'lowslack': 0, 'sum_': 0}

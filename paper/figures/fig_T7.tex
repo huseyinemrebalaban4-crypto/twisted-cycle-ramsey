@@ -1,0 +1,17 @@
+% Figure 1: the monotone cycle M_7 and the twisted cycle T_7 (TikZ)
+\begin{tikzpicture}[scale=0.82,every node/.style={font=\small}]
+\begin{scope}
+\foreach \i in {1,...,7}{\fill (\i,0) circle (2pt) node[below=3pt] {\i};}
+\foreach \i in {1,...,6}{\draw (\i,0) to[bend left=35] (\i+1,0);}
+\draw (1,0) to[bend left=50] (7,0);
+\node at (4,-1.1) {$M_7$};
+\end{scope}
+\begin{scope}[xshift=8.4cm]
+\foreach \i in {1,...,7}{\fill (\i,0) circle (2pt) node[below=3pt] {\i};}
+\foreach \i in {2,...,5}{\draw (\i,0) to[bend left=35] (\i+1,0);}
+\draw (1,0) to[bend left=50] (7,0);
+\draw[thick,red!75!black] (1,0) to[bend left=46] (6,0);
+\draw[thick,red!75!black] (2,0) to[bend left=46] (7,0);
+\node at (4,-1.1) {$T_7$};
+\end{scope}
+\end{tikzpicture}
