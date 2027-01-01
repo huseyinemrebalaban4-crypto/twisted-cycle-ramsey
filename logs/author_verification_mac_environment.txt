@@ -1,0 +1,41 @@
+# Environment of the author's independent verification run recorded in logs/author_verification_mac.txt
+# Recorded on 2027-01-01, on the machine that produced that log (a MacBook, not the machine that produced the certificates).
+
+Log file
+  logs/author_verification_mac.txt   unmodified output of code/verify_certificates.sh (all 32 certificates)
+  sha256  cc2db4e5af206127123dcaa90607d89afc38e8d9347c84cfa2130534eef87ec8
+  result  verified 32, failed 0; every regenerated CNF identical to the shipped CNF
+  longest drat-trim checks: k7n19 2 s, k8n22 18 s, k9n25 164 s
+  input   the unpacked release folder twisted-cycle-ramsey-v1.0
+
+Also reported by the author for the same machine and session (output not captured in a log file)
+  python3 code/construction_check.py 7 40   failures 0
+
+Hardware
+  model       Mac17,2 (MacBook, Apple silicon)
+  processor   Apple M5, arm64, 10 cores (4 performance + 6 efficiency)
+  memory      16 GB
+
+Operating system
+  macOS 26.6.2 (build 25G83), Darwin 25.6.0 arm64
+
+Python
+  python3 on the PATH: Python 3.13.0 (v3.13.0:60403a5409f, Oct  7 2024, 00:37:40) [Clang 15.0.0 (clang-1500.3.9.4)]
+  (python.org framework build; the run left CPython 3.13 bytecode caches in code/__pycache__)
+
+drat-trim
+  source      https://github.com/marijnheule/drat-trim
+  commit      2e3b2dc0ecf938addbd779d42877b6ed69d9a985 (committed 2024-11-25), no local changes to tracked files
+  sha256(drat-trim.c)  d834b649f437e091597f5347f259b9f681087f89ca0844d0cee250a1a1a0c2ee
+  built locally on 2027-01-01 with the repository's Makefile
+  compiler    Apple clang version 21.0.0 (clang-2100.1.1.101), target arm64-apple-darwin25.6.0
+  invocation  as in code/verify_certificates.sh: drat-trim CNF DRAT -i -t 400000
+
+Other tools
+  xz    XZ Utils 5.8.5
+  bash  GNU bash 3.2.57(1)-release (arm64-apple-darwin25)
+
+Note
+  This is the only drat-trim checkout found on the machine; it was cloned and built a few minutes before the log was
+  written. The log itself does not record which binary was used, so the drat-trim entry is the installed checkout,
+  not something read from the log.
