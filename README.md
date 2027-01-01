@@ -2,7 +2,7 @@
 
 Author: Hüseyin Emre Balaban (Middle East Technical University, Ankara, Türkiye), emre.balaban@metu.edu.tr
 
-Data DOI: https://doi.org/10.5281/zenodo.DATA-DOI-TO-BE-INSERTED. Paper DOI: https://doi.org/10.5281/zenodo.PAPER-DOI-TO-BE-INSERTED.
+Data DOI: https://doi.org/10.5281/zenodo.25871999. Paper DOI: https://doi.org/10.5281/zenodo.25872110.
 
 License: the programs in `code/` are under the MIT License (`LICENSE`); everything else (paper, formulas, proofs, colourings, logs, notes) is under CC BY 4.0 (`LICENSE-CC-BY-4.0.md`). To cite, see `CITATION.cff`.
 

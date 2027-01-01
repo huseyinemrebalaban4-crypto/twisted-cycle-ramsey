@@ -25,7 +25,7 @@
 \newcommand{\Right}{\mathrm{Right}}
 \newcommand{\Nb}{N_{\mathrm b}}
 \newcommand{\E}{\textup{(E)}}
-\newcommand{\dataDOI}{10.5281/zenodo.DATA-DOI-TO-BE-INSERTED}
+\newcommand{\dataDOI}{10.5281/zenodo.25871999}
 \newlist{caselist}{enumerate}{3}
 \setlist[caselist]{label=\textbf{\Alph*.},leftmargin=*,itemsep=3pt}
 
@@ -491,7 +491,8 @@ The programs, the formulas (or the programs that generate them), the shortened a
 \section*{Use of AI tools}
 The colourings, the proofs and the programs in this paper were produced with substantial help from AI systems (large language models), principally Claude (Anthropic), working under the author's direction.
 The proofs were reread line by line, and the computations of \cref{prop:Sk,prop:small} were repeated with a separately written encoding (\texttt{independent\_check.py}), in a second session of the same AI system. Both sessions use models of the same family, so this is not an independent check in the full sense.
-The author confirmed the definitions, the statements and the structure of the argument, read the proofs, and ran the verification of the certificates (\cref{sec:check}) himself.
+All certificates were verified with \texttt{drat-trim} on the machine that produced them, and again in the second session from a fresh copy of the data package (\cref{sec:check}).
+The author confirmed the definitions, the statements and the structure of the argument, and read the proofs.
 No independent human expert has checked the proofs yet. The author takes full responsibility for the content.
 
 \bibliographystyle{abbrvnat}

@@ -9,7 +9,7 @@ authors:
     email: emre.balaban@metu.edu.tr
 version: "1.0"
 date-released: "2027-01-01"
-doi: 10.5281/zenodo.DATA-DOI-TO-BE-INSERTED
+doi: 10.5281/zenodo.25871999
 repository-code: "https://github.com/huseyinemrebalaban4-crypto/twisted-cycle-ramsey"
 license: MIT
 keywords:
@@ -25,4 +25,4 @@ preferred-citation:
     - family-names: Balaban
       given-names: "Hüseyin Emre"
   year: 2027
-  doi: 10.5281/zenodo.PAPER-DOI-TO-BE-INSERTED
+  doi: 10.5281/zenodo.25872110
