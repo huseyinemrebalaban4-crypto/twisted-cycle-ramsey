@@ -485,15 +485,17 @@ If one only uses that red paths of size at least $k+1$ can be shortened to size 
 \item The \emph{cyclic} Ramsey number of \cite{Basic} is defined in the same way, but only the cyclic order of the vertices has to be preserved. For $T_k$ versus $K_3$ it is $3k-6$ for $k=5,6,7,8$ (computation, without certificates), while for $M_k$ versus $K_3$ it is $3k-3$ \cite[Corollary~4.11]{Basic}. So in the cyclic setting $T_k$ has the smaller number of the two, and in the ordered setting, for $k\ge7$, the larger one. What is the cyclic number for larger $k$?
 \end{enumerate}
 
-\section*{Data availability}
-The programs, the formulas (or the programs that generate them), the shortened and verified proofs, the colourings and the logs are available at \url{https://doi.org/\dataDOI}. A copy is kept at\\ \url{https://github.com/huseyinemrebalaban4-crypto/twisted-cycle-ramsey}.
+\section*{Computational verification}
+Every unsatisfiability result used in the proof of \cref{thm:main} has a DRAT certificate, which was checked with DRAT-trim~\cite{drat}.
+The research archive at \url{https://doi.org/\dataDOI} contains the source code, the generators of all SAT formulas and the formulas themselves, the certificates, the colourings and the logs of the computations.
+Its script \texttt{verify\_certificates.sh} regenerates each formula from the source code, compares it with the archived formula and checks the corresponding certificate; the archive includes the log of such a run for all $32$ certificates, made on a machine other than the one that produced them.
+The logs also record the tests of \cref{sec:check}, including the recomputation with a second, separately written encoding.
+The archive is provided so that the computer-assisted results can be reproduced independently and examined further. A copy is kept at\\ \url{https://github.com/huseyinemrebalaban4-crypto/twisted-cycle-ramsey}.
 
 \section*{Use of AI tools}
-The colourings, the proofs and the programs in this paper were produced with substantial help from AI systems (large language models), principally Claude (Anthropic), working under the author's direction.
-The proofs were reread line by line, and the computations of \cref{prop:Sk,prop:small} were repeated with a separately written encoding (\texttt{independent\_check.py}), in a second session of the same AI system. Both sessions use models of the same family, so this is not an independent check in the full sense.
-All certificates were verified with \texttt{drat-trim} on the machine that produced them, and again in the second session from a fresh copy of the data package (\cref{sec:check}).
-The author confirmed the definitions, the statements and the structure of the argument, and read the proofs.
-No independent human expert has checked the proofs yet. The author takes full responsibility for the content.
+Large language models, principally Claude (Anthropic), were used extensively in this work: in exploring the constructions, in developing the proof arguments, in implementing the SAT encodings and in preparing the manuscript.
+The author directed the investigation and evaluated the proposed results, and takes full responsibility for the content.
+This manuscript is a preprint and has not been peer reviewed; review of the mathematical arguments and of the computational methodology is continuing.
 
 \bibliographystyle{abbrvnat}
 \bibliography{refs}

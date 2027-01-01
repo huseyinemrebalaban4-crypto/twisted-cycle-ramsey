@@ -19,7 +19,7 @@ This package holds the paper, the programs, every formula and proof used for 7 <
 | `certificates/cnf/` | the formulas (DIMACS, xz) |
 | `certificates/drat/` | shrunk DRAT proofs (binary DRAT, xz) |
 | `witnesses/` | good colourings |
-| `logs/` | output of the original runs and of the checks |
+| `logs/` | output of the original runs and of the checks; `logs/verify_certificates.txt` is a complete run of `verify_certificates.sh` on a second machine |
 | `notes/` | working notes (partly in Turkish); the paper supersedes them |
 | `SHA256SUMS` | SHA-256 of every file (`sha256sum -c SHA256SUMS`) |
 
