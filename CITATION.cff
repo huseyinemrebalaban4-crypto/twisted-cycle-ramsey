@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this package, please cite the paper and the data record."
+title: "The ordered Ramsey number of a twisted cycle versus a triangle: data package"
+type: dataset
+authors:
+  - family-names: Balaban
+    given-names: "Hüseyin Emre"
+    affiliation: "Middle East Technical University, Ankara, Türkiye"
+    email: emre.balaban@metu.edu.tr
+version: "1.0"
+date-released: "2027-01-01"
+doi: 10.5281/zenodo.DATA-DOI-TO-BE-INSERTED
+repository-code: "https://github.com/huseyinemrebalaban4-crypto/twisted-cycle-ramsey"
+license: MIT
+keywords:
+  - ordered Ramsey number
+  - ordered graph
+  - twisted cycle
+  - SAT solving
+  - DRAT proof
+preferred-citation:
+  type: report
+  title: "The ordered Ramsey number of a twisted cycle versus a triangle"
+  authors:
+    - family-names: Balaban
+      given-names: "Hüseyin Emre"
+  year: 2027
+  doi: 10.5281/zenodo.PAPER-DOI-TO-BE-INSERTED

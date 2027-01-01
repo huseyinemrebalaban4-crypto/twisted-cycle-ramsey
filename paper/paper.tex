@@ -25,13 +25,13 @@
 \newcommand{\Right}{\mathrm{Right}}
 \newcommand{\Nb}{N_{\mathrm b}}
 \newcommand{\E}{\textup{(E)}}
-\newcommand{\todo}[1]{\textcolor{red!75!black}{[#1]}}
+\newcommand{\dataDOI}{10.5281/zenodo.DATA-DOI-TO-BE-INSERTED}
 \newlist{caselist}{enumerate}{3}
 \setlist[caselist]{label=\textbf{\Alph*.},leftmargin=*,itemsep=3pt}
 
 \title{The ordered Ramsey number\\ of a twisted cycle versus a triangle}
-\author{\todo{Author name}\\ \small\todo{affiliation, e-mail}\\ \small ORCID: \todo{0000-0000-0000-0000}}
-\date{Draft, December 30, 2026}
+\author{H\"useyin Emre Balaban\\ \small Middle East Technical University, Ankara, T\"urkiye\\ \small \texttt{emre.balaban@metu.edu.tr}}
+\date{Version 1, January 2027}
 
 \begin{document}
 \maketitle
@@ -408,8 +408,8 @@ For $7\le k\le22$ we use a SAT solver. We describe the formulas, so that the com
 Let the vertices be $1,\dots,n$. For $i<j$ the variable $x_{ij}$ is true if $ij$ is red. For $h<i<j$ the clause $x_{hi}\vee x_{ij}\vee x_{hj}$ excludes a blue triangle. Copies of $T_k$ are excluded through \eqref{eq:copy} with two families of auxiliary variables.
 \begin{itemize}[itemsep=1pt]
 \item \emph{Paths.} For $s<v$ and $2\le j\le l$, $P^s_{j,v}$ is implied by the existence of a red path of size exactly $j$ from $s$ to $v$. Here $P^s_{2,v}$ is $x_{sv}$ itself, and for $s<v<w$ and $3\le j\le l$ we have the clause $\neg P^s_{j-1,v}\vee\neg x_{vw}\vee P^s_{j,w}$.
-\item \emph{Common left neighbours.} For $s<v<w$, $C^s_{v,w}$ is implied by the existence of $a<s$ such that $av$ and $aw$ are red. The clauses are $\neg x_{s-1,v}\vee\neg x_{s-1,w}\vee C^s_{v,w}$ and $\neg C^{s-1}_{v,w}\vee C^s_{v,w}$.
-\item \emph{No copy.} For $s<t<y$ we have the clause $\neg P^s_{l,t}\vee\neg x_{sy}\vee\neg C^s_{t,y}$.
+\item \emph{Common left neighbours.} For $2\le s<v<w$, $C^s_{v,w}$ is implied by the existence of $a<s$ such that $av$ and $aw$ are red. The clauses are $\neg x_{s-1,v}\vee\neg x_{s-1,w}\vee C^s_{v,w}$ and, for $s\ge3$, $\neg C^{s-1}_{v,w}\vee C^s_{v,w}$.
+\item \emph{No copy.} For $2\le s<t<y$ we have the clause $\neg P^s_{l,t}\vee\neg x_{sy}\vee\neg C^s_{t,y}$.
 \end{itemize}
 Let $\Phi_k(n)$ be this formula. It is satisfiable if and only if there is a good colouring on $n$ vertices. Indeed, for a good colouring we give each auxiliary variable the truth value of the statement that implies it, and all clauses hold.
 Conversely, in a satisfying assignment every auxiliary variable is true whenever that statement is true, so the last clauses exclude every copy \eqref{eq:copy}. No symmetry breaking is used in any formula below.
@@ -482,15 +482,17 @@ If one only uses that red paths of size at least $k+1$ can be shortened to size 
 \item Is there a proof of \cref{thm:main} without a computer for all $k\ge7$?
 \item Among the orderings of the $7$-cycle, $T_7$ is the only one, up to reversal, with the largest Ramsey number versus the triangle, which is $19$ (computation with Kissat~4.0.5~\cite{kissat}, without certificates). Which orderings of the $k$-cycle maximise $\rl(\cdot,K_3)$ for larger $k$? By \cite{BP}, the maximum is superlinear.
 \item Is there an exact formula for $\rl(T_k,K_r)$ or $\rl(T_k,T_k)$? For $k=4$, $\rl(T_4,T_4)=10$ is known \cite{BCKK}.
-\item The \emph{cyclic} Ramsey number of \cite{Basic} is defined in the same way, but only the cyclic order of the vertices has to be preserved. For $T_k$ versus $K_3$ it is $3k-6$ for $k=5,6,7,8$ (computation, without certificates), while for $M_k$ versus $K_3$ it is $3k-3$ \cite[Corollary~4.11]{Basic}. So in the cyclic setting $T_k$ has the smaller number of the two, and in the ordered setting, for $k\ge7$, the larger one. Is the cyclic number equal to $3k-6$ for all $k\ge5$?
+\item The \emph{cyclic} Ramsey number of \cite{Basic} is defined in the same way, but only the cyclic order of the vertices has to be preserved. For $T_k$ versus $K_3$ it is $3k-6$ for $k=5,6,7,8$ (computation, without certificates), while for $M_k$ versus $K_3$ it is $3k-3$ \cite[Corollary~4.11]{Basic}. So in the cyclic setting $T_k$ has the smaller number of the two, and in the ordered setting, for $k\ge7$, the larger one. What is the cyclic number for larger $k$?
 \end{enumerate}
 
 \section*{Data availability}
-The programs, the formulas (or the programs that generate them), the shortened and verified proofs, the colourings and the logs are available at \todo{data DOI}.
+The programs, the formulas (or the programs that generate them), the shortened and verified proofs, the colourings and the logs are available at \url{https://doi.org/\dataDOI}. A copy is kept at\\ \url{https://github.com/huseyinemrebalaban4-crypto/twisted-cycle-ramsey}.
 
 \section*{Use of AI tools}
-\todo{To be completed and confirmed by the author before submission. Suggested text:} The colourings, the proofs and the programs in this paper were developed with substantial help from AI systems (large language models). The proofs were read again, and the computations of \cref{prop:Sk,prop:small} were repeated with a separately written encoding. \todo{State who or which system wrote the second program and reread the proofs.}
-\todo{State here what the author and any human reader have checked.} The author takes full responsibility for the content.
+The colourings, the proofs and the programs in this paper were produced with substantial help from AI systems (large language models), principally Claude (Anthropic), working under the author's direction.
+The proofs were reread line by line, and the computations of \cref{prop:Sk,prop:small} were repeated with a separately written encoding (\texttt{independent\_check.py}), in a second session of the same AI system. Both sessions use models of the same family, so this is not an independent check in the full sense.
+The author confirmed the definitions, the statements and the structure of the argument, read the proofs, and ran the verification of the certificates (\cref{sec:check}) himself.
+No independent human expert has checked the proofs yet. The author takes full responsibility for the content.
 
 \bibliographystyle{abbrvnat}
 \bibliography{refs}

@@ -1,6 +1,10 @@
 # The ordered Ramsey number of a twisted cycle versus a triangle: data package
 
-Author: [author name], ORCID [0000-0000-0000-0000]. Data DOI: [to be added]. License: [to be chosen by the author].
+Author: Hüseyin Emre Balaban (Middle East Technical University, Ankara, Türkiye), emre.balaban@metu.edu.tr
+
+Data DOI: https://doi.org/10.5281/zenodo.DATA-DOI-TO-BE-INSERTED. Paper DOI: https://doi.org/10.5281/zenodo.PAPER-DOI-TO-BE-INSERTED.
+
+License: the programs in `code/` are under the MIT License (`LICENSE`); everything else (paper, formulas, proofs, colourings, logs, notes) is under CC BY 4.0 (`LICENSE-CC-BY-4.0.md`). To cite, see `CITATION.cff`.
 
 T_k is the ordered cycle on 1<...<k with edges {i,i+1} (2<=i<=k-2), {1,k-1}, {1,k}, {2,k}.
 The paper proves r_<(T_k,K_3) = 3k-2 for every k >= 7. For k >= 23 the proof uses no computer.
@@ -19,8 +23,7 @@ This package holds the paper, the programs, every formula and proof used for 7 <
 | `notes/` | working notes (partly in Turkish); the paper supersedes them |
 | `SHA256SUMS` | SHA-256 of every file (`sha256sum -c SHA256SUMS`) |
 
-The package comes in two archives that unpack into the same folder: `twisted-cycle-main.tar` (everything except the k=9 proof) and `twisted-cycle-k9.tar` (the k=9 proof).
-After unpacking only the first one, `sha256sum -c --ignore-missing SHA256SUMS` checks what is there.
+The Zenodo record holds this folder as one archive. If `certificates/drat/k9n25.drat.xz` (52 MB, the k=9 proof) is left out, `sha256sum -c --ignore-missing SHA256SUMS` checks what is there.
 
 ## Software
 
@@ -43,7 +46,7 @@ Kissat is used only for the 7-cycle computation in the questions at the end of t
     python3 construction_check.py 7 40
 
 Expected: `verified 32, failed 0`; `bad 0` for every file; `failures 0`.
-`verify_certificates.sh` needs only Python's standard library, xz and drat-trim. Without the k=9 archive it reports `verified 31, failed 0`. The k=9 proof takes about less than 30 minutes; the others take about one minute together.
+`verify_certificates.sh` needs only Python's standard library, xz and drat-trim. Without the k=9 proof it reports `verified 31, failed 0`. The k=9 proof takes 6 to 30 minutes, depending on the machine; the others take about one minute together.
 
 ## Which command proves which statement
 
