@@ -19,11 +19,11 @@ This package holds the paper, the programs, every formula and proof used for 7 <
 | `certificates/cnf/` | the formulas (DIMACS, xz) |
 | `certificates/drat/` | shrunk DRAT proofs (binary DRAT, xz) |
 | `witnesses/` | good colourings |
-| `logs/` | output of the original runs and of the checks; `logs/verify_certificates.txt` is a complete run of `verify_certificates.sh` on a second machine |
+| `logs/` | output of the original runs and of the checks; `logs/author_verification_mac.txt` is the author's complete run of `verify_certificates.sh` on a MacBook (environment in `logs/author_verification_mac_environment.txt`), and `logs/verify_certificates.txt` is a complete run on a further machine |
 | `notes/` | working notes (partly in Turkish); the paper supersedes them |
 | `SHA256SUMS` | SHA-256 of every file (`sha256sum -c SHA256SUMS`) |
 
-The Zenodo record holds this folder as one archive. If `certificates/drat/k9n25.drat.xz` (52 MB, the k=9 proof) is left out, `sha256sum -c --ignore-missing SHA256SUMS` checks what is there.
+The Zenodo record holds this folder as one archive. If `certificates/drat/k9n25.drat.xz` (52 MB, the k=9 proof) is left out, `sha256sum -c --ignore-missing SHA256SUMS` checks what is there, and `code/verify_certificates.sh --present` verifies the remaining certificates.
 
 ## Software
 
@@ -46,7 +46,7 @@ Kissat is used only for the 7-cycle computation in the questions at the end of t
     python3 construction_check.py 7 40
 
 Expected: `verified 32, failed 0`; `bad 0` for every file; `failures 0`.
-`verify_certificates.sh` needs only Python's standard library, xz and drat-trim. Without the k=9 proof it reports `verified 31, failed 0`. The k=9 proof takes 6 to 30 minutes, depending on the machine; the others take about one minute together.
+`verify_certificates.sh` needs only Python's standard library, xz and drat-trim. Without arguments it expects all 32 certificates and fails if a formula or a proof is missing. For a copy without the k=9 proof, `./verify_certificates.sh --present` checks the 31 certificates that are present. The k=9 proof takes 6 to 30 minutes, depending on the machine; the others take about one minute together.
 
 ## Which command proves which statement
 
@@ -94,11 +94,11 @@ A new solver run may give a different proof file. The CNF files do not change.
 | formulas rewritten from the text of the paper | `python3 paper_check.py` | as in `logs/paper_check.txt` |
 | Table 2, colourings with maximal triangle-free blue graph | `python3 enumk.py 7 18 100000 out.txt`; `python3 iso.py 7 18 out.txt` | `count 105 complete`; 1 class with 53 blue edges |
 | the same for k = 8 and 9 | `python3 enumk.py 8 21 100000 out.txt`; `python3 enumk.py 9 24 100000 out.txt` | counts 1380 and 14555; up to reversal 1372 and 14539 |
-| orderings of the 7-cycle (needs Kissat) | `python3 climbF.py WORKERS`; `python3 recountF.py` | `logs/recountF.txt` |
-| cyclic version, k = 5,...,8 | `python3 cyc.py 7 14; python3 cyc.py 7 15` | SAT, UNSAT; all values in `logs/cyc.txt` |
-| k = 9 by a structural argument (not in the paper) | `./s9_cert.sh L` for L = 4,...,18 | UNSAT, `s VERIFIED`; `logs/s9_cert.txt` |
+| orderings of the 7-cycle (needs Kissat) | `python3 climbF.py WORKERS`; `python3 recountF.py` | `logs/original/recountF.txt` |
+| cyclic version, k = 5,...,8 | `python3 cyc.py 7 14; python3 cyc.py 7 15` | SAT, UNSAT; all values in `logs/original/cyc.txt` |
+| k = 9 by a structural argument (not in the paper) | `./s9_cert.sh L` for L = 4,...,18 | UNSAT, `s VERIFIED`; `logs/original/s9_cert.txt` |
 
-These computations have no certificates in this package. `climbF.py` and `recountF.py` read and write `logs/` below the current folder; run `mkdir logs` first.
+None of these computations is used in the proof of the main theorem, and they have no certificates in this package. `climbF.py` and `recountF.py` read and write `logs/` below the current folder; run `mkdir logs` first.
 
 ## Formats
 

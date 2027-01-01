@@ -31,18 +31,22 @@
 
 \title{The ordered Ramsey number\\ of a twisted cycle versus a triangle}
 \author{H\"useyin Emre Balaban\\ \small Middle East Technical University, Ankara, T\"urkiye\\ \small \texttt{emre.balaban@metu.edu.tr}}
-\date{Version 1, January 2027}
+\date{Preprint, version 1, January 2027. Not peer reviewed.}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-For $k\ge 4$ let $T_k$ be the ordered cycle on $1<2<\dots<k$ with edges $\{i,i+1\}$ for $2\le i\le k-2$, together with
-$\{1,k-1\}$, $\{1,k\}$ and $\{2,k\}$. It is obtained from the monotone cycle by changing two edges.
-We prove that the ordered Ramsey number of $T_k$ versus the triangle is $\rl(T_k,K_3)=3k-2$ for every $k\ge 7$, which is one more than the value $3k-3$ for the monotone cycle.
-The lower bound is an explicit colouring. The upper bound is proved without a computer for $k\ge 23$. For $10\le k\le 22$ one local statement in the proof, and for
-$k\in\{7,8,9\}$ the whole upper bound, is verified by a SAT solver with checked proofs of unsatisfiability.
+For $k\ge 4$, let $T_k$ denote the ordered cycle on $1<2<\dots<k$ with edges $\{i,i+1\}$ for $2\le i\le k-2$ together with
+$\{1,k-1\}$, $\{1,k\}$ and $\{2,k\}$; it is obtained from the monotone cycle by replacing two edges.
+We prove that the ordered Ramsey number of $T_k$ versus the triangle is $\rl(T_k,K_3)=3k-2$ for every $k\ge 7$, which exceeds by one the value $3k-3$ for the monotone cycle.
+The lower bound is given by an explicit colouring. The upper bound is proved without computer assistance for $k\ge 23$. For $10\le k\le 22$ a single local statement in the proof, and for
+$k\in\{7,8,9\}$ the entire upper bound, is verified by a SAT solver, with machine-checked proofs of unsatisfiability.
 \end{abstract}
+
+\noindent\textbf{Keywords:} ordered Ramsey number, ordered graph, cycle, triangle, SAT solver, computer-assisted proof.
+
+\noindent\textbf{Mathematics Subject Classifications (2020):} 05C55, 05D10, 68V05.
 
 \section{Introduction}
 
@@ -53,17 +57,17 @@ The systematic study of these numbers began with Balko, Cibulka, Kr\'al and Kyn\
 
 Exact formulas are rare. For the \emph{monotone cycle} $M_k$, with edges $\{i,i+1\}$ for $1\le i\le k-1$ and $\{1,k\}$, Balko et al.~\cite{BCKK} proved
 $\rl(M_r,M_s)=2rs-3r-3s+6$; since $M_3=K_3$, this gives $\rl(M_k,K_3)=3k-3$. They also determined the diagonal numbers of the three orderings of the $4$-cycle. Balko's survey states that no precise formula is known for the ordered Ramsey numbers of any other ordering of the $n$-cycle \cite[Section~2.5.3]{Balko}.
-More recently, Ba\v{s}i\'c, Damnjanovi\'c, Stevanovi\'c and Sto\v{s}i\'c~\cite[Corollary~4.3]{Basic} showed that $\rl(C,P)=(k-1)(b-1)+1$ for \emph{every} ordering $C$ of the $k$-cycle, where $P$ is the monotone path on $b$ vertices. So against a monotone path the ordering of the cycle plays no role. Against a triangle it does, as we will see.
-Values for small ordered graphs, mostly found by computer, are given in \cite{Basic,Brosch,Overman}. In the sources we searched we found no value of $\rl(C,K_3)$ for a non-monotone ordering $C$ of a cycle on $k$ vertices, for general $k$.
+More recently, Ba\v{s}i\'c, Damnjanovi\'c, Stevanovi\'c and Sto\v{s}i\'c~\cite[Corollary~4.3]{Basic} showed that $\rl(C,P)=(k-1)(b-1)+1$ for \emph{every} ordering $C$ of the $k$-cycle, where $P$ is the monotone path on $b$ vertices. Thus the ordering of the cycle plays no role against a monotone path. Against a triangle it does, as \cref{thm:main} shows.
+Values for small ordered graphs, mostly found by computer, are given in \cite{Basic,Brosch,Overman}. We are not aware of any result that determines $\rl(C,K_3)$ for a non-monotone ordering $C$ of the $k$-cycle and general $k$.
 
-The behaviour depends strongly on the ordering. Balko and Poljak~\cite{BP} proved that there are ordered matchings $M$ on $n$ vertices with $\rl(M,K_3)=\Omega((n/\log n)^{4/3})$. A perfect matching extends to a Hamiltonian cycle, so
-some orderings of the cycle have a superlinear Ramsey number versus the triangle. Here we determine the number exactly for an ordering that differs from the monotone one in two edges.
+The behaviour depends strongly on the ordering. Balko and Poljak~\cite{BP} proved that there are ordered matchings $M$ on $n$ vertices with $\rl(M,K_3)=\Omega((n/\log n)^{4/3})$. Since every ordered perfect matching extends to an ordered Hamiltonian cycle on the same vertex set,
+some orderings of the cycle have a superlinear Ramsey number versus the triangle. In this paper we determine the number exactly for an ordering that differs from the monotone one in two edges.
 
 \begin{definition}
 For $k\ge 4$, the \emph{twisted cycle} $T_k$ is the ordered graph on $[k]$ with edges $\{i,i+1\}$ for $2\le i\le k-2$, $\{1,k-1\}$, $\{1,k\}$ and $\{2,k\}$.
 \end{definition}
 
-So $T_k$ is $M_k$ with $\{1,2\}$, $\{k-1,k\}$ replaced by $\{1,k-1\}$, $\{2,k\}$ (\cref{fig:T7}); equivalently, $T_k$ is $M_k$ with its first and its last vertex exchanged. It is the cycle $1,k,2,3,\dots,k-1,1$, and it is invariant under the reversal $i\mapsto k+1-i$.
+Thus $T_k$ is $M_k$ with $\{1,2\}$, $\{k-1,k\}$ replaced by $\{1,k-1\}$, $\{2,k\}$ (\cref{fig:T7}); equivalently, $T_k$ is $M_k$ with its first and its last vertex exchanged. It is the cycle $1,k,2,3,\dots,k-1,1$, and it is invariant under the reversal $i\mapsto k+1-i$.
 
 \begin{figure}[ht]
 \centering
@@ -75,8 +79,8 @@ So $T_k$ is $M_k$ with $\{1,2\}$, $\{k-1,k\}$ replaced by $\{1,k-1\}$, $\{2,k\}$
 $\rl(T_k,K_3)=3k-2$ for every $k\ge 7$.
 \end{theorem}
 
-The condition $k\ge 7$ is needed: a SAT computation gives $\rl(T_5,K_3)=12$ and $\rl(T_6,K_3)=15$, that is, $3k-3$ in both cases.
-\Cref{tab:status} shows how each range of $k$ is proved.
+The condition $k\ge 7$ is necessary: a SAT computation gives $\rl(T_5,K_3)=12$ and $\rl(T_6,K_3)=15$, that is, $3k-3$ in both cases.
+\Cref{tab:status} summarises how each range of $k$ is handled.
 
 \begin{table}[ht]
 \centering
@@ -85,9 +89,9 @@ The condition $k\ge 7$ is needed: a SAT computation gives $\rl(T_5,K_3)=12$ and 
 Bound & Range & Method\\
 \midrule
 $\rl(T_k,K_3)\ge 3k-2$ & $k\ge 7$ & explicit colouring (\cref{sec:lower})\\
-$\rl(T_k,K_3)\le 3k-2$ & $k\ge 23$ & without computer (\cref{sec:count,sec:E,sec:large})\\
+$\rl(T_k,K_3)\le 3k-2$ & $k\ge 23$ & no computer (\cref{sec:count,sec:E,sec:large})\\
  & $10\le k\le 22$ & same proof, local statement by SAT (Prop.~\ref{prop:Sk})\\
- & $k=7,8,9$ & SAT only (Prop.~\ref{prop:small})\\
+ & $k=7,8,9$ & SAT solver (Prop.~\ref{prop:small})\\
 \bottomrule
 \end{tabular}
 \caption{The parts of the proof of \cref{thm:main}.}\label{tab:status}
@@ -95,7 +99,7 @@ $\rl(T_k,K_3)\le 3k-2$ & $k\ge 23$ & without computer (\cref{sec:count,sec:E,sec
 
 \paragraph{Outline of the upper bound.}
 A copy of $T_k$ needs a red increasing path on \emph{exactly} $k-2$ vertices between two prescribed vertices, while the standard labelling argument gives paths on \emph{at least} $k-2$ vertices.
-Property~\E{} in \cref{sec:count} says that this difference does not matter. If \E{} holds, a short count gives the sharp bound: a vertex that is preceded by a blue pair must have at least four red neighbours before it, and this forces the
+Property~\E{} in \cref{sec:count} states that this difference can be ignored. If \E{} holds, a short count gives the sharp bound: a vertex that is preceded by a blue pair must have at least four red neighbours before it, and this forces the
 structure of the first few vertices (\cref{sec:count}). If \E{} fails, then some red path cannot be shortened by one or two vertices. This rigidity forces its middle part to be an interval in the vertex order, so that many vertices lie on one side of it, and they create a copy of $T_k$ (\cref{sec:E,sec:large}).
 
 \section{Preliminaries}\label{sec:prelim}
@@ -126,7 +130,7 @@ If there is no blue triangle, then for every $s$ and $j\ge 1$ at most two vertic
 If $u<v$, $h_s(u)=h_s(v)=j$ and $uv$ is red, then $h_s(v)\ge j+1$, a contradiction. So the vertices with $h_s(v)=j$ form a blue clique.
 \end{proof}
 
-\section{The lower bound}\label{sec:lower}
+\section{The lower bound: an explicit colouring}\label{sec:lower}
 
 \begin{proposition}\label{prop:lower}
 For every $k\ge 7$ there is a good colouring on $3k-3$ vertices. Hence $\rl(T_k,K_3)\ge 3k-2$.
@@ -202,19 +206,19 @@ Each of the three contradicts that $xy$ is red.
 This proves \cref{prop:lower}.
 \end{proof}
 
-\section{The upper bound: counting}\label{sec:count}
+\section{The upper bound assuming Property \texorpdfstring{\E}{(E)}}\label{sec:count}
 
 To prove $\rl(T_k,K_3)\le 3k-2$ we have to show that no good colouring exists on $N$ vertices for any $N\ge 3k-2$. The restriction of a good colouring to its first $3k-2$ vertices is again good, so it is enough to consider $N=3k-2$.
 \textbf{From now on we fix a good colouring on a vertex set $V$ with}
 \begin{equation}\label{eq:n}
 n=|V|=3k-2=3l+4 ,
 \end{equation}
-and we look for a contradiction. For a vertex $s$ let
+and derive a contradiction. For a vertex $s$ let
 \begin{align*}
 \Low_s&=\{v:1\le h_s(v)\le l-1\}, & H_s&=\{v:h_s(v)\ge l\},\\
 I(s)&=\{v<s: vs\text{ red}\}, & A_s&=\{v\in H_s: sv\text{ red}\}.
 \end{align*}
-By \cref{lem:height}, $|\Low_s|\le 1+2(l-2)=2l-3$. The following property says that ``at least $l$'' is as good as ``exactly $l$''.
+By \cref{lem:height}, $|\Low_s|\le 1+2(l-2)=2l-3$. The following property expresses that red paths of size at least $l$ can take the role of red paths of size exactly $l$.
 
 \begin{definition}
 \emph{Property} \E: there are no vertices $x<s<t<y$ with $xt,xy,sy$ red and $h_s(t)\ge l$.
@@ -273,7 +277,7 @@ The set $V$ is the union of $\Low_{x_3}$, $\{x_1,x_2\}$, $Z$, $F$ and $H\setminu
 which contradicts \eqref{eq:n}.
 \end{proof}
 
-\section{Property \texorpdfstring{\E}{(E)}: a rigid path}\label{sec:E}
+\section{Failure of Property \texorpdfstring{\E}{(E)}: rigid paths}\label{sec:E}
 
 Suppose that \E{} fails, and let $x<s<t<y$ be vertices with $xt,xy,sy$ red and $h_s(t)\ge l$. We keep $x,s,y$ fixed and choose $t$ as small as possible. Let $M=h_s(t)$ and let $s=p_1<p_2<\dots<p_M=t$ be a longest red path from $s$ to $t$. Then
 \begin{equation}\label{eq:hp}
@@ -355,7 +359,7 @@ If $|\Right|\ge l+4$, apply $S^i_k$ to $q_1,\dots,q_{l-1}$ and $l+4$ vertices of
 $l+4$ vertices of $\Left$ and the $l-1$ path vertices $q_3,\dots,q_{l+1}$ (Case 1) or $q_4,\dots,q_{l+2}$ (Case 2). The conditions of \cref{def:S} are invariant under reversal. In all cases we get a red $T_k$, a contradiction.
 \end{proof}
 
-\section{The local statement for large \texorpdfstring{$k$}{k}}\label{sec:large}
+\section{The local statements for \texorpdfstring{$k\ge23$}{k>=23}}\label{sec:large}
 
 \begin{lemma}\label{lem:seven}
 Let $p_1<\dots<p_7$ be a red path in a colouring without blue triangle, and suppose that all edges $p_ap_{a+2}$ are blue.
@@ -397,13 +401,13 @@ This is a red path from $s$ to $t'=r_m$ of size $l+3$, $l+4$ or $l+5$, with $t'\
 The result is a red path of size exactly $l$ from $s$ to $t'$. By \eqref{eq:copy}, together with $x$ and $y$ it is a red $T_k$.
 \end{proof}
 
-By \cref{prop:large,prop:reduce,prop:cond,prop:lower}, \cref{thm:main} holds for all $k\ge23$, without any computation.
+By \cref{prop:large,prop:reduce,prop:cond,prop:lower}, \cref{thm:main} holds for all $k\ge23$, and this part of the proof uses no computation.
 
-\section{The computer-assisted part}\label{sec:computer}
+\section{The computer-assisted part of the proof}\label{sec:computer}
 
 For $7\le k\le22$ we use a SAT solver. We describe the formulas, so that the computations can be repeated independently.
 
-\subsection{Encoding}\label{sec:enc}
+\subsection{The SAT encoding}\label{sec:enc}
 
 Let the vertices be $1,\dots,n$. For $i<j$ the variable $x_{ij}$ is true if $ij$ is red. For $h<i<j$ the clause $x_{hi}\vee x_{ij}\vee x_{hj}$ excludes a blue triangle. Copies of $T_k$ are excluded through \eqref{eq:copy} with two families of auxiliary variables.
 \begin{itemize}[itemsep=1pt]
@@ -414,7 +418,7 @@ Let the vertices be $1,\dots,n$. For $i<j$ the variable $x_{ij}$ is true if $ij$
 Let $\Phi_k(n)$ be this formula. It is satisfiable if and only if there is a good colouring on $n$ vertices. Indeed, for a good colouring we give each auxiliary variable the truth value of the statement that implies it, and all clauses hold.
 Conversely, in a satisfying assignment every auxiliary variable is true whenever that statement is true, so the last clauses exclude every copy \eqref{eq:copy}. No symmetry breaking is used in any formula below.
 
-\subsection{The range \texorpdfstring{$10\le k\le22$}{10<=k<=22}}
+\subsection{The local statements for \texorpdfstring{$10\le k\le22$}{10<=k<=22}}
 
 \begin{proposition}\label{prop:Sk}
 $S^1_k$ and $S^2_k$ are true for $10\le k\le22$.
@@ -424,7 +428,7 @@ Take $\Phi_k(2l+3)$ on the vertices $u_1,\dots,u_{l-1},w_1,\dots,w_{l+4}$ in thi
 $\neg x_{u_au_{a+2}}\vee\neg x_{u_bu_{b+2}}$ for all $b\ge a+2$. The formula is unsatisfiable if and only if $S^i_k$ is true. All $26$ formulas are unsatisfiable. The solver needed at most $1.5$ seconds for each, and every proof was checked (\cref{sec:check}).
 \end{proof}
 
-We ran the same computation for $23\le k\le26$, where it agrees with \cref{prop:large}. The statement $S^1_9$ is also true, but $S^1_7,S^2_7,S^1_8,S^2_8$ and $S^2_9$ are false, so this method needs $k\ge10$.
+We ran the same computation for $23\le k\le26$, where it agrees with \cref{prop:large}. The statement $S^1_9$ is also true, but $S^1_7,S^2_7,S^1_8,S^2_8$ and $S^2_9$ are false, so this approach requires $k\ge10$.
 
 \subsection{The cases \texorpdfstring{$k=7,8,9$}{k=7,8,9}}
 
@@ -442,7 +446,7 @@ The lower bound is \cref{prop:lower}. For the upper bound, it is enough to exclu
 For $k=7,8,9$ use \cref{prop:small}.
 \end{proof}
 
-\subsection{Checking}\label{sec:check}
+\subsection{Certificates and consistency checks}\label{sec:check}
 
 All formulas used in the proof were solved with CaDiCaL~3.1.1~\cite{cadical}. Its DRAT proofs were verified with \texttt{drat-trim}~\cite{drat}, which also removed the parts that are not needed; the shortened proofs were verified again, and these are the ones in the data package. A verified proof guarantees that the formula is unsatisfiable. It does not guarantee that the formula expresses the statement; for this we rely on \cref{sec:enc} and on the following tests.
 \begin{itemize}[itemsep=1pt]
@@ -453,11 +457,13 @@ It gave the same answers (without certificates, with CaDiCaL~1.5.3) for $S^1_k$ 
 \item The colouring of \cref{sec:lower} was checked by a program for $7\le k\le40$.
 \end{itemize}
 
-\section{Remarks}\label{sec:remarks}
+\section{Concluding remarks and open questions}\label{sec:remarks}
+
+The computations reported in this section are not used in the proof of \cref{thm:main}, and they come without certificates.
 
 \paragraph{Extremal colourings.}
 Every good colouring can be turned into one whose blue graph is a maximal triangle-free graph by recolouring red edges blue. We listed all good colourings of this kind on $3k-3$ vertices for $k=7,8,9$ with a SAT solver (without a certificate of completeness). \Cref{tab:ext} shows the result.
-For $k=7$ all of them have the same blue graph up to isomorphism of unordered graphs, but this does not continue. In all these colourings $x_1x_2$ is red, exactly one vertex is the end of a longest red path of size $1$, and exactly one is the end of a longest red path of size $2$; the next two sizes occur twice each.
+For $k=7$ all of them have the same blue graph up to isomorphism of unordered graphs, but this is no longer the case for $k=8,9$. In all these colourings $x_1x_2$ is red, exactly one vertex is the end of a longest red path of size $1$, and exactly one is the end of a longest red path of size $2$; the next two sizes occur twice each.
 This observation led to the argument in \cref{sec:count}.
 
 \begin{table}[ht]
@@ -475,9 +481,9 @@ $9$ & $24$ & $14539$ & $94$ & $7$\\
 \end{table}
 
 \paragraph{A weaker bound with a simpler proof.}
-If one only uses that red paths of size at least $k+1$ can be shortened to size exactly $k-2$, and applies \cref{lem:basic}-type counts to about $\sqrt k$ initial vertices, one obtains $\rl(T_k,K_3)\le3k+\sqrt{4k-3}$ for $k\ge37$. We do not need this here.
+If one only uses that red paths of size at least $k+1$ can be shortened to size exactly $k-2$, and applies \cref{lem:basic}-type counts to about $\sqrt k$ initial vertices, one obtains $\rl(T_k,K_3)\le3k+\sqrt{4k-3}$ for $k\ge37$. This bound is not used in the paper; a proof is contained in the notes of the data package.
 
-\paragraph{Questions.}
+\paragraph{Open questions.}
 \begin{enumerate}[itemsep=1pt]
 \item Is there a proof of \cref{thm:main} without a computer for all $k\ge7$?
 \item Among the orderings of the $7$-cycle, $T_7$ is the only one, up to reversal, with the largest Ramsey number versus the triangle, which is $19$ (computation with Kissat~4.0.5~\cite{kissat}, without certificates). Which orderings of the $k$-cycle maximise $\rl(\cdot,K_3)$ for larger $k$? By \cite{BP}, the maximum is superlinear.
@@ -487,15 +493,18 @@ If one only uses that red paths of size at least $k+1$ can be shortened to size 
 
 \section*{Computational verification}
 Every unsatisfiability result used in the proof of \cref{thm:main} has a DRAT certificate, which was checked with DRAT-trim~\cite{drat}.
-The research archive at \url{https://doi.org/\dataDOI} contains the source code, the generators of all SAT formulas and the formulas themselves, the certificates, the colourings and the logs of the computations.
-Its script \texttt{verify\_certificates.sh} regenerates each formula from the source code, compares it with the archived formula and checks the corresponding certificate; the archive includes the log of such a run for all $32$ certificates, made on a machine other than the one that produced them.
+The data package at \url{https://doi.org/\dataDOI} contains the source code, the generators of all SAT formulas and the formulas themselves, the certificates, the colourings and the logs of the computations.
+Its script \texttt{verify\_certificates.sh} regenerates each formula from the source code, compares it with the archived formula and checks the corresponding certificate.
+The author independently reran this complete procedure on an Apple Silicon MacBook (M5), regenerating all $32$ formulas and verifying the corresponding DRAT certificates; the log of this run and a record of its environment are part of the package (\texttt{logs/author\_verification\_mac.txt}).
+The colouring of \cref{sec:lower} was checked by a program for every $7\le k\le40$, with no failures (\texttt{logs/construction\_7\_40.txt}).
 The logs also record the tests of \cref{sec:check}, including the recomputation with a second, separately written encoding.
-The archive is provided so that the computer-assisted results can be reproduced independently and examined further. A copy is kept at\\ \url{https://github.com/huseyinemrebalaban4-crypto/twisted-cycle-ramsey}.
+The package is provided so that the computer-assisted results can be reproduced independently and examined further. A copy is kept at\\ \url{https://github.com/huseyinemrebalaban4-crypto/twisted-cycle-ramsey}.
 
 \section*{Use of AI tools}
-Large language models, principally Claude (Anthropic), were used extensively in this work: in exploring the constructions, in developing the proof arguments, in implementing the SAT encodings and in preparing the manuscript.
-The author directed the investigation and evaluated the proposed results, and takes full responsibility for the content.
-This manuscript is a preprint and has not been peer reviewed; review of the mathematical arguments and of the computational methodology is continuing.
+This research was conducted by the author with extensive assistance from large language models, principally Claude (Anthropic).
+The author formulated and directed the investigation, guided the exploration of mathematical constructions and proof strategies, evaluated the resulting arguments, and independently reran the complete verification of the certificates.
+Large language models were used extensively in developing the mathematical arguments, in implementing the SAT encodings and in preparing the manuscript.
+The author takes full responsibility for the content.
 
 \bibliographystyle{abbrvnat}
 \bibliography{refs}

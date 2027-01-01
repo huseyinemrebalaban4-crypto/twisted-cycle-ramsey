@@ -11,7 +11,11 @@ version: "1.0"
 date-released: "2027-01-01"
 doi: 10.5281/zenodo.25871999
 repository-code: "https://github.com/huseyinemrebalaban4-crypto/twisted-cycle-ramsey"
-license: MIT
+# Two licenses with separate scopes: the programs in code/ are under MIT;
+# everything else (paper, formulas, proofs, colourings, logs, notes) is under CC BY 4.0.
+license:
+  - MIT
+  - CC-BY-4.0
 keywords:
   - ordered Ramsey number
   - ordered graph
